@@ -1,0 +1,82 @@
+.scan-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.scan-icon {
+  width: 80rpx; height: 80rpx;
+  border-radius: 50%;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #1A3A5C;
+  margin-bottom: 16rpx;
+}
+
+.scan-ring {
+  margin-bottom: 16rpx;
+}
+
+.scan-title { font-size: 28rpx; font-weight: 600; color: #1A1A2E; }
+
+/* ===== Device List ===== */
+.device-scan-list {
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.scan-device {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-radius: 14rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  border: 1rpx solid #F0F0F0;
+  cursor: pointer;
+}
+
+.scan-device:active { background: #FAFAFA; }
+
+.scan-device-left { display: flex; align-items: center; gap: 16rpx; }
+
+.scan-device-icon {
+  width: 52rpx; height: 52rpx;
+  border-radius: 50%;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #8E8E9E;
+}
+
+.scan-device-texts { display: flex; flex-direction: column; gap: 4rpx; }
+.scan-device-name { font-size: 26rpx; font-weight: 600; color: #1A1A2E; }
+.scan-device-id { font-size: 20rpx; color: #B0B0C0; }
+
+.scan-device-right { display: flex; align-items: center; gap: 16rpx; }
+
+.signal-bars { display: flex; align-items: flex-end; gap: 3rpx; height: 24rpx; }
+.bar { width: 5rpx; background: #E0E0E0; border-radius: 2rpx; }
+.bar:nth-child(1) { height: 6rpx; }
+.bar:nth-child(2) { height: 12rpx; }
+.bar:nth-child(3) { height: 18rpx; }
+.bar:nth-child(4) { height: 24rpx; }
+.bar.on { background: #34A853; }
+
+.scan-connect {
+  font-size: 24rpx;
+  color: #1A3A5C;
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  border: 1rpx solid #1A3A5C;
+  border-radius: 8rpx;
+}

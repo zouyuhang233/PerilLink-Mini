@@ -1,0 +1,22 @@
+.vol-bar { padding: 8rpx 0; }
+.vol-track { height: 6rpx; background: #F0F0F0; border-radius: 3rpx; overflow: hidden; }
+.vol-fill { height: 100%; background: #1A3A5C; border-radius: 3rpx; }
+
+.vol-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.vol-lbl {
+  font-size: 20rpx;
+  color: #B0B0C0;
+  padding: 8rpx 12rpx;
+  cursor: pointer;
+}
+
+.vol-lbl.on { color: #1A3A5C; font-weight: 600; }
+
+.about-row { display: flex; justify-content: space-between; align-items: center; }
+.about-key { font-size: 26rpx; color: #8E8E9E; }
+.about-val { font-size: 26rpx; color: #1A1A2E; font-weight: 500; }

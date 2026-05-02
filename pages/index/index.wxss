@@ -1,0 +1,145 @@
+/* ===== User Header ===== */
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 8rpx 32rpx 24rpx;
+}
+
+.user-avatar-wrap { flex-shrink: 0; }
+.user-avatar {
+  width: 80rpx; height: 80rpx;
+  border-radius: 50%; overflow: hidden;
+  background: #F0F0F0;
+}
+.user-avatar-fallback {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30rpx; font-weight: 600; color: #1A3A5C; background: #EAF0F6;
+}
+.user-info { display: flex; flex-direction: column; gap: 4rpx; }
+.user-greeting { font-size: 30rpx; font-weight: 600; color: #1A1A2E; }
+.user-device-status { font-size: 22rpx; color: #B0B0C0; }
+
+/* ===== Environmental Data Grid ===== */
+.env-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16rpx;
+  margin: 0 32rpx 28rpx;
+}
+
+.env-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 8rpx;
+  background: #FFFFFF;
+  border-radius: 14rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  border: 1rpx solid #F0F0F0;
+}
+
+.env-icon-wrap {
+  width: 44rpx; height: 44rpx;
+  border-radius: 10rpx;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+}
+
+.env-icon { font-size: 22rpx; }
+
+.env-value {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A3A5C;
+  line-height: 1.2;
+}
+
+.env-value.env-warn {
+  color: #E53935;
+  animation: alertPulse 2.8s ease-in-out infinite;
+}
+
+.env-label {
+  font-size: 20rpx;
+  color: #B0B0C0;
+  margin-top: 4rpx;
+}
+
+@keyframes alertPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ===== Stats Row ===== */
+.stats-row {
+  display: flex; align-items: center;
+  margin: 0 32rpx 32rpx;
+  background: #FFFFFF;
+  border-radius: 14rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  border: 1rpx solid #F0F0F0;
+}
+.stat-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; padding: 28rpx 16rpx; position: relative; cursor: pointer;
+}
+.stat-item:active { opacity: 0.7; }
+.stat-num { font-size: 40rpx; font-weight: 700; color: #1A3A5C; line-height: 1.2; }
+.stat-lbl { font-size: 22rpx; color: #8E8E9E; margin-top: 6rpx; }
+.stat-dot {
+  position: absolute; top: 16rpx; right: 50%; margin-right: -32rpx;
+  width: 10rpx; height: 10rpx; border-radius: 50%; background: #E53935;
+  animation: alertPulse 2.8s ease-in-out infinite;
+}
+.stat-divider { width: 1rpx; height: 48rpx; background: #F0F0F0; }
+
+/* ===== Action List ===== */
+.action-list {
+  margin: 0 32rpx;
+  background: #FFFFFF;
+  border-radius: 14rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  border: 1rpx solid #F0F0F0;
+  overflow: hidden;
+}
+.action-item {
+  display: flex; align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  cursor: pointer;
+  transition: background 0.2s, padding-left 0.2s;
+}
+.action-item:last-child { border-bottom: none; }
+.action-item:active { background: #FAFAFA; padding-left: 30rpx; }
+.action-icon-wrap {
+  width: 56rpx; height: 56rpx; border-radius: 12rpx;
+  background: #F5F5F5; display: flex; align-items: center;
+  justify-content: center; margin-right: 20rpx; flex-shrink: 0;
+}
+.action-icon-text { font-size: 28rpx; color: #1A3A5C; }
+.action-info { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.action-title { font-size: 28rpx; font-weight: 600; color: #1A1A2E; }
+.action-desc { font-size: 22rpx; color: #B0B0C0; }
+
+/* ===== Device Status ===== */
+.device-row { display: flex; align-items: center; justify-content: space-between; }
+.device-indicator { display: flex; align-items: center; gap: 16rpx; }
+.device-led {
+  width: 10rpx; height: 10rpx; border-radius: 50%;
+  background: #34A853; box-shadow: 0 0 6rpx rgba(52,168,83,0.4);
+  animation: dotPulse 3s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+.device-texts { display: flex; flex-direction: column; gap: 2rpx; }
+.device-battery { display: flex; flex-direction: column; align-items: flex-end; gap: 2rpx; }
+.battery-pct { font-size: 28rpx; font-weight: 700; color: #34A853; }
+.device-placeholder { display: flex; align-items: center; gap: 16rpx; justify-content: center; padding: 8rpx 0; }
+.placeholder-icon { font-size: 32rpx; color: #B0B0C0; }
+.placeholder-text { font-size: 26rpx; color: #B0B0C0; }

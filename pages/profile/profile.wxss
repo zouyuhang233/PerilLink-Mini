@@ -1,0 +1,52 @@
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 0 32rpx 24rpx;
+}
+
+.profile-avatar {
+  width: 88rpx; height: 88rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #F0F0F0;
+  flex-shrink: 0;
+}
+
+.profile-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A3A5C;
+  background: #EAF0F6;
+}
+
+.profile-info { flex: 1; display: flex; flex-direction: column; gap: 6rpx; }
+.profile-name { font-size: 32rpx; font-weight: 700; color: #1A1A2E; }
+.profile-status { font-size: 22rpx; color: #B0B0C0; }
+
+/* ===== Mini Stats ===== */
+.stats-mini {
+  display: flex;
+  align-items: center;
+  margin: 0 32rpx 32rpx;
+  background: #FFFFFF;
+  border-radius: 14rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  border: 1rpx solid #F0F0F0;
+  padding: 20rpx 0;
+}
+
+.mini-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4rpx; }
+.mini-num { font-size: 30rpx; font-weight: 700; color: #1A3A5C; }
+.mini-lbl { font-size: 20rpx; color: #B0B0C0; }
+.mini-divider { width: 1rpx; height: 40rpx; background: #F0F0F0; }
+
+/* ===== Logout ===== */
+.logout-area {
+  display: flex;
+  justify-content: center;
+  padding: 48rpx 0;
+}

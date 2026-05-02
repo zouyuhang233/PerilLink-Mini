@@ -1,0 +1,22 @@
+<view class="page-login">
+  <view class="login-brand">
+    <view class="brand-icon-wrap">
+      <text class="brand-icon">⛰</text>
+    </view>
+    <text class="brand-title">穹脊守望者</text>
+    <text class="brand-subtitle">智能登山背包 · 安全随行</text>
+  </view>
+
+  <view class="login-btn-area">
+    <button
+      class="btn-login"
+      open-type="getUserInfo"
+      bindgetuserinfo="onGetUserInfo"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      <text>微信一键登录</text>
+    </button>
+    <text class="login-hint">授权获取微信昵称和头像</text>
+  </view>
+</view>

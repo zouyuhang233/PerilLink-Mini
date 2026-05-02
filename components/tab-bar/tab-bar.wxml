@@ -1,0 +1,15 @@
+<view class="tab-bar" style="padding-bottom: {{bottomSafe}}px;">
+  <view
+    class="tab-item {{item.index === current ? 'active' : ''}}"
+    wx:for="{{tabs}}"
+    wx:key="index"
+    data-index="{{item.index}}"
+    bind:tap="onTabTap"
+  >
+    <view class="tab-icon-wrap">
+      <text class="tab-icon">{{item.index === current ? iconsActive[item.index] : item.icon}}</text>
+    </view>
+    <text class="tab-label">{{item.text}}</text>
+    <view wx:if="{{item.index === 2 && activeAlert}}" class="tab-alert-dot"></view>
+  </view>
+</view>

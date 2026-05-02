@@ -1,0 +1,104 @@
+.page-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx 20rpx;
+}
+
+.icon-btn {
+  height: 60rpx;
+  border-radius: 12rpx;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8E8E9E;
+  cursor: pointer;
+}
+
+.icon-btn:active { background: #EEEEEE; }
+
+/* ===== Filter ===== */
+.filter-bar {
+  display: flex;
+  gap: 12rpx;
+  padding: 0 32rpx 20rpx;
+}
+
+.filter-chip {
+  padding: 10rpx 28rpx;
+  border-radius: 40rpx;
+  background: #F5F5F5;
+  font-size: 24rpx;
+  color: #8E8E9E;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: #EAF0F6;
+  color: #1A3A5C;
+  font-weight: 600;
+}
+
+/* ===== Alert List ===== */
+.alert-list {
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border-radius: 14rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  border: 1rpx solid #F0F0F0;
+  cursor: pointer;
+}
+
+.alert-item.active { border-color: #FFE0E0; background: #FFFAFA; }
+.alert-item:active { background: #FAFAFA; }
+
+.alert-icon {
+  width: 52rpx; height: 52rpx;
+  border-radius: 50%;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #8E8E9E;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.alert-icon.active { background: #FFF0F0; color: #E53935; }
+.alert-icon.alert-breathing { animation: alertPulse 2.8s ease-in-out infinite; }
+@keyframes alertPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.alert-body { flex: 1; display: flex; flex-direction: column; gap: 6rpx; }
+
+.alert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.alert-title { font-size: 26rpx; font-weight: 600; color: #1A1A2E; }
+.alert-time { font-size: 20rpx; color: #B0B0C0; }
+.alert-desc { font-size: 24rpx; color: #8E8E9E; line-height: 1.4; }
+.alert-tags { display: flex; flex-wrap: wrap; margin-top: 4rpx; }
+
+.alert-action {
+  font-size: 24rpx;
+  color: #1A3A5C;
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  border: 1rpx solid #1A3A5C;
+  border-radius: 8rpx;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}

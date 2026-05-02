@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <view class="section-header" style="padding-top: 0;">
+    <text class="h2">设备管理</text>
+  </view>
+
+  <!-- Device Info Card -->
+  <view class="card" wx:if="{{deviceConnected}}">
+    <view class="device-top-row">
+      <view class="device-icon-wrap connected">⚙</view>
+      <view class="device-top-texts">
+        <text class="device-name">{{deviceInfo.name || deviceInfo.deviceName || '穹脊守望者'}}</text>
+        <text class="badge badge-success">已连接</text>
+      </view>
+    </view>
+    <view class="divider" style="margin: 24rpx 0;"></view>
+    <view class="spec-list">
+      <view class="spec-row"><text class="spec-key">信号强度</text><text class="spec-val">良好</text></view>
+      <view class="spec-row"><text class="spec-key">电池电量</text><text class="spec-val" style="color: #34A853;">{{batteryLevel}}%</text></view>
+      <view class="spec-row"><text class="spec-key">固件版本</text><text class="spec-val">V2.1.0</text></view>
+      <view class="spec-row"><text class="spec-key">连接时长</text><text class="spec-val">2小时36分</text></view>
+    </view>
+    <view class="divider" style="margin: 24rpx 0;"></view>
+    <view class="device-actions">
+      <view class="btn-outline btn-small" bind:tap="runSelfCheck" style="flex:1; margin-right: 16rpx;">一键自检</view>
+      <view class="btn-danger btn-small" bind:tap="onDisconnect" style="flex:1;">断开连接</view>
+    </view>
+  </view>
+
+  <!-- No Device -->
+  <view class="card" wx:else>
+    <view class="empty-state" style="padding: 40rpx 0;">
+      <view class="empty-icon">⚙</view>
+      <text class="empty-text">未绑定设备</text>
+      <text class="caption" style="margin-top: 8rpx;">连接穹脊守望者硬件以使用完整功能</text>
+      <view class="btn-primary btn-small" style="margin-top: 28rpx;" bind:tap="onBindNew">绑定新设备</view>
+    </view>
+  </view>
+
+  <!-- Self Check Report (expand animation) -->
+  <view class="card expand-enter" wx:if="{{showCheckResult}}" style="margin-top: 0;">
+    <view class="check-header">
+      <text class="h3">自检报告</text>
+      <view class="check-close" bind:tap="dismissCheck">✕</view>
+    </view>
+    <view class="check-grid">
+      <view class="check-row fade-in-item" wx:for="{{checkItems}}" wx:key="name">
+        <text class="check-name">{{item.name}}</text>
+        <text class="check-result {{item.status}}">{{item.status === 'normal' ? '正常' : '异常'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tips -->
+  <view class="card" style="margin-top: 0;">
+    <text class="h3" style="margin-bottom: 16rpx;">使用提示</text>
+    <text class="caption" style="line-height: 2;">
+      • 蓝牙连接有效距离约10米
+      • 低电量(≤20%)时将收到预警提醒
+      • 设备自检可检测核心部件状态
+      • 连接中断时自动尝试重连
+    </text>
+  </view>
+</view>

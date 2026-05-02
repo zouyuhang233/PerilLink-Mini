@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+
+  <!-- User Profile -->
+  <view class="profile-header">
+    <image class="profile-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}"></image>
+    <view class="profile-avatar profile-avatar-fallback" wx:else>{{userInfo.nickName ? userInfo.nickName[0] : '?'}}</view>
+    <view class="profile-info">
+      <text class="profile-name">{{userInfo.nickName || '登山者'}}</text>
+      <text class="profile-status">{{deviceConnected ? '设备已连接 · ' + deviceName : '设备未连接'}}</text>
+    </view>
+  </view>
+
+  <!-- Mini Stats -->
+  <view class="stats-mini">
+    <view class="mini-item">
+      <text class="mini-num">{{teamCount}}</text>
+      <text class="mini-lbl">团队成员</text>
+    </view>
+    <view class="mini-divider"></view>
+    <view class="mini-item">
+      <text class="mini-num">{{totalTracks}}</text>
+      <text class="mini-lbl">轨迹记录</text>
+    </view>
+    <view class="mini-divider"></view>
+    <view class="mini-item">
+      <text class="mini-num">{{deviceConnected ? '在线' : '离线'}}</text>
+      <text class="mini-lbl">设备状态</text>
+    </view>
+  </view>
+
+  <!-- Menu -->
+  <view class="section-header"><text class="h3">功能管理</text></view>
+  <view class="menu-list">
+    <view class="menu-item" bind:tap="navigateTo" data-url="/pages/device/device">
+      <view class="menu-item-label"><text>设备管理</text></view>
+      <view class="menu-item-value"><text>{{deviceConnected ? '已绑定' : '未绑定'}}</text><text class="menu-arrow">›</text></view>
+    </view>
+    <view class="menu-item" bind:tap="navigateTo" data-url="/pages/tracks/tracks">
+      <view class="menu-item-label"><text>轨迹记录</text></view>
+      <view class="menu-item-value"><text>{{totalTracks}} 条</text><text class="menu-arrow">›</text></view>
+    </view>
+    <view class="menu-item" bind:tap="navigateTo" data-url="/pages/team-manage/team-manage">
+      <view class="menu-item-label"><text>团队管理</text></view>
+      <view class="menu-item-value"><text>{{teamCount}} 人</text><text class="menu-arrow">›</text></view>
+    </view>
+    <view class="menu-item" bind:tap="navigateTo" data-url="/pages/settings/settings">
+      <view class="menu-item-label"><text>系统设置</text></view>
+      <view class="menu-item-value"><text class="menu-arrow">›</text></view>
+    </view>
+  </view>
+
+  <view class="logout-area">
+    <view class="btn-danger btn-small" bind:tap="onLogout" style="width: auto; padding: 16rpx 48rpx;">退出登录</view>
+  </view>
+
+  <view style="height: 80rpx;"></view>
+  <root-portal>
+    <tab-bar current="{{3}}"></tab-bar>
+  </root-portal>
+</view>

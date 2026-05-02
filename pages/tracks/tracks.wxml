@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <view class="section-header" style="padding-top: 0;">
+    <text class="h2">轨迹记录</text>
+  </view>
+
+  <view wx:if="{{tracks.length > 0}}" class="track-list">
+    <view class="track-card fade-in-item" wx:for="{{tracks}}" wx:key="id">
+      <view class="track-info">
+        <text class="track-name">{{item.name || '未命名轨迹'}}</text>
+        <view class="track-meta-row">
+          <text class="track-dur">{{item._dur}}</text>
+          <text class="track-date">{{item._date}}</text>
+        </view>
+        <text class="track-pts">{{item.points ? item.points.length : 0}} 个记录点</text>
+      </view>
+      <view class="track-del" bind:tap="deleteTrack" data-id="{{item.id}}">删除</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <view class="empty-icon">◉</view>
+    <text class="empty-text">暂无轨迹记录</text>
+    <text class="caption" style="margin-top: 8rpx;">在团队页面开启轨迹记录后，轨迹将显示在此处</text>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+
+  <!-- Header -->
+  <view class="page-header-row">
+    <text class="h2">团队定位</text>
+    <view class="header-actions">
+      <view class="icon-btn" bind:tap="toggleView">
+        <text>{{viewMode === 'list' ? '☰' : '◉'}}</text>
+      </view>
+      <view class="icon-btn" bind:tap="requestLocation">⟳</view>
+      <view class="track-btn {{tracking ? 'active' : ''}}" bind:tap="toggleTracking">
+        <view class="track-dot"></view>
+        <text>{{tracking ? trackTime : '记录'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Map View -->
+  <view class="map-card" wx:if="{{viewMode === 'map'}}">
+    <map class="map" latitude="{{members[0] ? (members[0].latitude || 39.9) : 39.9}}"
+      longitude="{{members[0] ? (members[0].longitude || 116.4) : 116.4}}"
+      scale="14" markers="{{members}}" show-location>
+    </map>
+  </view>
+
+  <!-- List View -->
+  <view class="list-card" wx:if="{{viewMode === 'list'}}">
+    <view wx:if="{{hasTeam}}">
+      <view class="member-row fade-in-item" wx:for="{{members}}" wx:key="index" data-index="{{index}}" bind:tap="onMemberTap">
+        <view class="member-avatar">{{item.nickName ? item.nickName[0] : '?'}}</view>
+        <view class="member-info">
+          <text class="member-name">{{item.nickName || '队友'}}</text>
+          <text class="member-meta">{{item.distance || '--'}} · {{item.altitude || '--'}}m</text>
+        </view>
+        <view class="member-battery {{item.battery && item.battery <= 20 ? 'low' : ''}}">
+          {{item.battery || '--'}}%
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state" style="padding: 80rpx 0;">
+      <view class="empty-icon">◉</view>
+      <text class="empty-text">暂无团队成员</text>
+      <text class="caption" style="margin-top: 8rpx;">创建或加入团队后显示队友位置</text>
+      <view class="btn-outline btn-small" style="margin-top: 28rpx;" bind:tap="navigateTo" data-url="/pages/team-manage/team-manage">管理团队</view>
+    </view>
+  </view>
+
+  <view style="height: 80rpx;"></view>
+  <root-portal>
+    <tab-bar current="{{1}}"></tab-bar>
+  </root-portal>
+</view>

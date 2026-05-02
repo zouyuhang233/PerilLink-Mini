@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <view class="section-header" style="padding-top: 0;">
+    <text class="h2">系统设置</text>
+  </view>
+
+  <!-- Display -->
+  <view class="section-header"><text class="h3">显示</text></view>
+  <view class="menu-list">
+    <view class="menu-item">
+      <view class="menu-item-label"><text>夜间模式</text></view>
+      <view class="toggle-track {{nightMode ? 'active' : ''}}" bind:tap="toggleNight">
+        <view class="toggle-thumb"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Sound -->
+  <view class="section-header"><text class="h3">声音</text></view>
+  <view class="menu-list">
+    <view class="menu-item">
+      <view class="menu-item-label"><text>告警音量</text></view>
+      <view class="menu-item-value"><text>{{alertVolume}}%</text></view>
+    </view>
+  </view>
+
+  <!-- Volume -->
+  <view class="card" style="margin-top: 0;">
+    <view class="vol-bar">
+      <view class="vol-track">
+        <view class="vol-fill" style="width: {{alertVolume}}%;"></view>
+      </view>
+    </view>
+    <view class="vol-labels">
+      <text wx:for="{{volumeOptions}}" wx:key="*this" class="vol-lbl {{item <= alertVolume ? 'on' : ''}}"
+        bind:tap="setVol" data-index="{{index}}">{{item}}%</text>
+    </view>
+  </view>
+
+  <!-- About -->
+  <view class="section-header"><text class="h3">关于</text></view>
+  <view class="card" style="margin-top: 0;">
+    <view class="about-row"><text class="about-key">应用版本</text><text class="about-val">V1.0.0</text></view>
+    <view class="about-row" style="margin-top: 16rpx;"><text class="about-key">硬件固件</text><text class="about-val">V2.1.0</text></view>
+  </view>
+</view>

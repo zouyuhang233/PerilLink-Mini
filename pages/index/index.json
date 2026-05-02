@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "穹脊守望者",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "tab-bar": "/components/tab-bar/tab-bar"
+  }
+}

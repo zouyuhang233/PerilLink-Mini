@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/team/team",
+    "pages/alerts/alerts",
+    "pages/profile/profile",
+    "pages/device/device",
+    "pages/device-connect/device-connect",
+    "pages/tracks/tracks",
+    "pages/settings/settings",
+    "pages/team-manage/team-manage"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationStyle": "custom",
+    "backgroundColor": "#FFFFFF"
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "tagNameStyleIsolation": "legacy",
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredBackgroundModes": ["bluetooth", "location"],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于团队定位和轨迹记录"
+    },
+    "scope.bluetooth": {
+      "desc": "蓝牙用于连接穹脊守望者硬件设备"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation", "startLocationUpdate", "onLocationChange"]
+}

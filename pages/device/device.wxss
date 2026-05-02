@@ -1,0 +1,86 @@
+.device-top-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.device-icon-wrap {
+  width: 68rpx; height: 68rpx;
+  border-radius: 50%;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #8E8E9E;
+  flex-shrink: 0;
+}
+
+.device-icon-wrap.connected {
+  background: #E8F5E9;
+  color: #34A853;
+}
+
+.device-top-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.device-name { font-size: 28rpx; font-weight: 600; color: #1A1A2E; }
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spec-key { font-size: 26rpx; color: #8E8E9E; }
+.spec-val { font-size: 26rpx; font-weight: 600; color: #1A1A2E; }
+
+.device-actions {
+  display: flex;
+}
+
+/* ===== Self Check ===== */
+.check-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.check-grid { display: flex; flex-direction: column; gap: 14rpx; }
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.check-row:last-child { border-bottom: none; }
+
+.check-close {
+  font-size: 28rpx; color: #B0B0C0;
+  padding: 8rpx; cursor: pointer;
+}
+
+.check-name { font-size: 26rpx; color: #8E8E9E; }
+
+.check-result {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 6rpx;
+}
+
+.check-result.normal { color: #34A853; background: #E8F5E9; }
+.check-result.error { color: #E53935; background: #FFF0F0; }

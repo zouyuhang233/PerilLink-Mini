@@ -1,0 +1,17 @@
+# WeChat miniprogram
+project.private.config.json
+project.config.json.backup
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
