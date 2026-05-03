@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>穹脊守望者 · 指挥中心可视化大屏</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/3d-style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>⛰</text></svg>">
+</head>
+<body>
+  <!-- 全屏大屏容器 -->
+  <div id="dashboard" class="dashboard">
+
+    <!-- ====== 顶部状态栏 10% ====== -->
+    <header class="top-bar">
+      <div class="top-bar__brand">
+        <span class="top-bar__logo">⛰</span>
+        <span class="top-bar__title">穹脊守望者</span>
+        <span class="top-bar__team" id="teamName">阿尔卑斯远征队</span>
+      </div>
+      <div class="top-bar__stats">
+        <span class="stat-badge stat-badge--online" id="statDevices">
+          <i class="stat-icon">◆</i> 设备 <strong id="deviceCount">8</strong>
+        </span>
+        <span class="stat-badge stat-badge--online" id="statOnline">
+          <i class="stat-icon">●</i> 在线 <strong id="onlineCount">8</strong>
+        </span>
+        <span class="stat-badge stat-badge--offline" id="statOffline">
+          <i class="stat-icon">○</i> 离线 <strong id="offlineCount">0</strong>
+        </span>
+      </div>
+      <div class="top-bar__meta">
+        <span class="top-bar__user" id="userDisplay">
+          <i class="stat-icon">👤</i> <span id="userName">未登录</span>
+        </span>
+        <span class="top-bar__time" id="clockDisplay">--:--:--</span>
+        <span class="top-bar__network" id="netStatus" title="网络状态">
+          <i class="stat-icon net-online">◉</i>
+        </span>
+      </div>
+    </header>
+
+    <!-- ====== 主内容区 80% ====== -->
+    <main class="main-area">
+
+      <!-- 核心3D可视化主区 60% -->
+      <section class="scene-panel" id="scenePanel">
+        <div id="threeContainer" class="three-container"></div>
+
+        <!-- 3D场景叠加控件 -->
+        <div class="scene-overlay">
+          <!-- 视角切换按钮组 -->
+          <div class="view-controls">
+            <button class="view-btn active" data-view="overview" title="全局总览">🌐 全局</button>
+            <button class="view-btn" data-view="focus" title="单队员聚焦">📍 聚焦</button>
+            <button class="view-btn" data-view="camp" title="营地视角">🏕 营地</button>
+          </div>
+
+          <!-- 缩放控制 -->
+          <div class="zoom-controls">
+            <button class="zoom-btn" id="zoomIn" title="放大">+</button>
+            <span class="zoom-level" id="zoomLevel">1×</span>
+            <button class="zoom-btn" id="zoomOut" title="缩小">−</button>
+          </div>
+
+          <!-- 视图切换 -->
+          <button class="view-toggle-btn" id="viewToggle" title="切换3D/列表视图">
+            <span class="vt-label">📋</span>
+          </button>
+
+          <!-- 全屏按钮 -->
+          <button class="fullscreen-btn" id="fullscreenBtn" title="全屏模式 F11">⛶</button>
+
+          <!-- 左下面板 - 图例 -->
+          <div class="legend-panel">
+            <div class="legend-item"><span class="legend-dot" style="background:#2A9D8F"></span> 正常</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#F4A261"></span> 掉队/低电量</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#E63946"></span> 遇险</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#6C757D"></span> 离线</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据面板辅区 30% -->
+      <aside class="data-panel" id="dataPanel">
+        <!-- 面板标签切换 -->
+        <nav class="panel-tabs">
+          <button class="panel-tab active" data-panel="members">队员列表</button>
+          <button class="panel-tab" data-panel="alerts">预警记录 <span class="tab-badge tab-badge--alert" id="alertTabBadge">0</span></button>
+          <button class="panel-tab" data-panel="devices">设备状态</button>
+          <button class="panel-tab" data-panel="report">自检报告</button>
+        </nav>
+
+        <!-- 队员列表面板 -->
+        <div class="panel-content active" id="panel-members">
+          <div class="panel-header">
+            <span>团队成员</span>
+            <span class="panel-count" id="memberCount">8人</span>
+          </div>
+          <ul class="member-list" id="memberList">
+            <!-- JS动态填充 -->
+          </ul>
+        </div>
+
+        <!-- 预警记录面板 -->
+        <div class="panel-content" id="panel-alerts">
+          <div class="panel-header">
+            <span>预警记录</span>
+            <button class="btn-dismiss-all" id="dismissAllAlerts">全部解除</button>
+          </div>
+          <ul class="alert-list" id="alertList">
+            <li class="alert-empty">暂无预警记录</li>
+          </ul>
+        </div>
+
+        <!-- 设备状态面板 -->
+        <div class="panel-content" id="panel-devices">
+          <div class="panel-header">
+            <span>设备状态</span>
+            <span class="panel-count" id="devicePanelCount">8台</span>
+          </div>
+          <ul class="device-list" id="deviceList">
+            <!-- JS动态填充 -->
+          </ul>
+        </div>
+
+        <!-- 自检报告面板 -->
+        <div class="panel-content" id="panel-report">
+          <div class="panel-header">
+            <span>设备自检报告</span>
+            <button class="btn-selfcheck" id="btnSelfCheckPanel">一键自检</button>
+          </div>
+          <div class="report-body" id="reportBody">
+            <p class="report-empty">点击「一键自检」开始设备检测</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ====== 底部功能栏 10% ====== -->
+    <footer class="bottom-bar">
+      <button class="func-btn func-btn--primary" id="btnSelfCheck">
+        <span class="func-btn__icon">🔍</span>
+        <span class="func-btn__label">一键自检</span>
+      </button>
+      <button class="func-btn" id="btnTrackPlayback">
+        <span class="func-btn__icon">📊</span>
+        <span class="func-btn__label">轨迹回放</span>
+      </button>
+      <button class="func-btn func-btn--danger" id="btnDismissAlert">
+        <span class="func-btn__icon">🔕</span>
+        <span class="func-btn__label">预警解除</span>
+      </button>
+      <button class="func-btn" id="btnTeamManage">
+        <span class="func-btn__icon">👥</span>
+        <span class="func-btn__label">团队管理</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ====== 弹窗层 ====== -->
+  <!-- 队员详情弹窗 -->
+  <div class="modal-overlay" id="memberModal">
+    <div class="modal-card" id="memberModalCard">
+      <button class="modal-close" id="closeMemberModal">✕</button>
+      <h3 class="modal-title" id="modalMemberName">队员详情</h3>
+      <div class="modal-body" id="modalMemberBody">
+        <!-- JS动态填充 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 预警弹窗 -->
+  <div class="modal-overlay" id="alertModal">
+    <div class="modal-card modal-card--alert" id="alertModalCard">
+      <div class="alert-flash-border"></div>
+      <button class="modal-close" id="closeAlertModal">✕</button>
+      <h3 class="modal-title modal-title--alert">⚠ 险情预警</h3>
+      <div class="modal-body" id="modalAlertBody">
+        <!-- JS动态填充 -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action btn-action--primary" id="btnLocateAlert">📍 定位队员</button>
+        <button class="btn-action btn-action--warning" id="btnNotifyTeam">📢 提醒团队</button>
+        <button class="btn-action btn-action--confirm" id="btnConfirmAlert">✓ 确认处理</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轨迹回放弹窗 -->
+  <div class="modal-overlay" id="trackModal">
+    <div class="modal-card modal-card--wide">
+      <button class="modal-close" id="closeTrackModal">✕</button>
+      <h3 class="modal-title">轨迹回放</h3>
+      <div class="modal-body" id="modalTrackBody">
+        <div class="track-controls">
+          <select id="trackMemberSelect" class="track-select">
+            <option value="all">全部队员</option>
+          </select>
+          <div class="track-speed">
+            <button class="speed-btn active" data-speed="1">1×</button>
+            <button class="speed-btn" data-speed="2">2×</button>
+            <button class="speed-btn" data-speed="4">4×</button>
+          </div>
+          <button class="btn-action btn-action--primary" id="btnStartTrack">▶ 开始回放</button>
+          <button class="btn-action" id="btnStopTrack" disabled>⏸ 停止</button>
+        </div>
+        <div class="track-progress">
+          <div class="track-progress-bar" id="trackProgressBar"></div>
+        </div>
+        <p class="track-info" id="trackInfo">选择队员后点击开始回放</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 团队管理弹窗 -->
+  <div class="modal-overlay" id="teamModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeTeamModal">✕</button>
+      <h3 class="modal-title">团队管理</h3>
+      <div class="modal-body" id="modalTeamBody">
+        <div class="team-code-section">
+          <p class="team-code-label">团队邀请码</p>
+          <div class="team-code-display">
+            <span class="team-code" id="teamCode">ALPS-2026-EXP</span>
+            <button class="btn-copy" id="btnCopyCode">复制</button>
+          </div>
+        </div>
+        <div class="team-join-section">
+          <p class="team-code-label">加入团队</p>
+          <div class="team-join-row">
+            <input type="text" class="team-input" id="joinCodeInput" placeholder="输入团队邀请码" maxlength="20">
+            <button class="btn-action btn-action--primary" id="btnJoinTeam">加入</button>
+          </div>
+        </div>
+        <div class="team-role-section">
+          <p class="team-code-label">权限设置</p>
+          <ul class="team-role-list" id="teamRoleList">
+            <!-- JS动态填充 -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 离线状态提示条 -->
+  <div class="offline-banner" id="offlineBanner">
+    <span>📡 离线模式 · 数据更新于 <span id="lastOnlineTime">--</span></span>
+  </div>
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="js/data-handler.js"></script>
+  <script type="module" src="js/animation.js"></script>
+  <script type="module" src="js/three-init.js"></script>
+  <script type="module" src="js/ui-control.js"></script>
+</body>
+</html>
