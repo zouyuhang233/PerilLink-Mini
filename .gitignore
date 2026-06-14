@@ -1,0 +1,38 @@
+# WeChat miniprogram
+project.private.config.json
+project.config.json.backup
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Node
+node_modules/
+package-lock.json
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Build
+dist/
+admin/dist/
+
+# Claude AI
+.claude/
+
+# Temporary
+tmp/
+temp/
+*.tmp
