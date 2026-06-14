@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>穹脊守望者 · 指挥中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%234FC3F7'/%3E%3Cstop offset='100%25' stop-color='%231565C0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2L4 7v9c0 7.2 5.1 13.9 12 16 6.9-2.1 12-8.8 12-16V7L16 2z' fill='url(%23g)'/%3E%3Cpath d='M14 16l-3-3 1.4-1.4L14 13.2l5.6-5.6L21 9l-7 7z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    window._AMapSecurityConfig = {
+      securityJsCode: '1c3f30d7644a5b61acd4032c0bfad28b',
+    }
+  </script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=000f5d6cf954cef7e26829f36ef8f45a&plugin=AMap.Scale,AMap.ToolBar"></script>
+</head>
+<body>
+  <div id="dashboard">
+    <!-- 顶栏 -->
+    <div class="top-bar">
+      <div class="brand">
+        <div class="logo">穹</div>
+        <div>
+          <h1>穹脊守望者</h1>
+          <div class="subtitle">户外探险安全监控平台</div>
+        </div>
+      </div>
+
+      <div class="top-stats">
+        <div class="top-stat">
+          <span class="top-stat-icon online-icon">●</span>
+          <span class="top-stat-label">在线</span>
+          <span class="top-stat-value" id="stat-online">0/0</span>
+        </div>
+        <div class="top-stat">
+          <span class="top-stat-icon alert-icon-t">▲</span>
+          <span class="top-stat-label">预警</span>
+          <span class="top-stat-value" id="stat-alerts">0</span>
+        </div>
+      </div>
+
+      <div class="info">
+        <span id="clock"></span>
+        <span id="network-status" class="network-status offline">连接中...</span>
+        <button id="btn-theme" class="theme-toggle" title="切换日/夜间模式">☀</button>
+      </div>
+    </div>
+
+    <!-- 主区域：左-中-右三栏 -->
+    <div class="main-area">
+      <!-- 左侧面板 -->
+      <div class="left-panel">
+        <div class="side-card">
+          <div class="card-header">
+            <span class="card-icon" id="icon-swap"></span>
+            <span class="card-title">队伍切换</span>
+          </div>
+          <div id="team-selector" class="card-body team-selector-body"></div>
+        </div>
+        <div class="side-card">
+          <div class="card-header">
+            <span class="card-icon" id="icon-team"></span>
+            <span class="card-title">队伍信息</span>
+          </div>
+          <div id="team-info" class="card-body">
+            <div class="empty-hint">暂无队伍</div>
+          </div>
+        </div>
+        <div class="side-card flex-1">
+          <div class="card-header">
+            <span class="card-icon" id="icon-users"></span>
+            <span class="card-title">队员列表</span>
+            <span class="card-count" id="member-count">0人</span>
+          </div>
+          <div id="member-list" class="card-body scrollable">
+            <div class="empty-hint">暂无在线成员</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中间地图 -->
+      <div id="scene-container">
+        <div id="alert-flash"></div>
+        <div class="scene-toolbar">
+          <button id="btn-overview" title="全景">⊞</button>
+          <button id="btn-top" title="俯视">⊤</button>
+          <button id="btn-zoom-in" title="放大">+</button>
+          <button id="btn-zoom-out" title="缩小">−</button>
+          <button id="btn-fullscreen" title="全屏">⛶</button>
+        </div>
+      </div>
+
+      <!-- 右侧面板 -->
+      <div class="right-panel">
+        <div class="side-card">
+          <div class="card-header">
+            <span class="card-icon" id="icon-bell"></span>
+            <span class="card-title">预警信息</span>
+            <span class="card-count alert-badge" id="alert-count">0</span>
+          </div>
+          <div id="alert-list" class="card-body scrollable">
+            <div class="empty-state-check">✓ 暂无活跃预警</div>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="card-header">
+            <span class="card-icon" id="icon-watch"></span>
+            <span class="card-title">设备监控</span>
+          </div>
+          <div id="device-list" class="card-body scrollable">
+            <div class="empty-hint">暂无设备</div>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="card-header">
+            <span class="card-icon" id="icon-barChart"></span>
+            <span class="card-title">数据概览</span>
+          </div>
+          <div id="data-overview" class="card-body">
+            <div class="empty-hint">暂无数据</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底栏：轨迹记录 -->
+    <div class="bottom-bar">
+      <div class="bottom-title">🗺 轨迹记录</div>
+      <div id="track-list" class="bottom-tracks">
+        <div class="empty-hint-inline">暂无轨迹记录</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗容器 -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="card-icon" id="modal-icon"></span>
+          <span id="modal-title-text">详情</span>
+          <span class="modal-count" id="modal-count">0</span>
+        </div>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module">
+    import { icon } from './js/icons.js'
+    const iconMap = {
+      'icon-swap': 'swap', 'icon-team': 'team', 'icon-users': 'users',
+      'icon-bell': 'bell', 'icon-watch': 'watch', 'icon-barChart': 'barChart'
+    }
+    for (const [id, name] of Object.entries(iconMap)) {
+      const el = document.getElementById(id)
+      if (el) el.innerHTML = icon(name, '16px')
+    }
+  </script>
+
+  <!-- 动态自适应缩放 + 居中 -->
+  <script>
+    (function () {
+      const dashboard = document.getElementById('dashboard')
+      function resize() {
+        const w = window.innerWidth, h = window.innerHeight
+        const scale = Math.min(w / 1920, h / 1080)
+        dashboard.style.transform = `scale(${scale})`
+        dashboard.style.left = `${(w - 1920 * scale) / 2}px`
+        dashboard.style.top = `${(h - 1080 * scale) / 2}px`
+      }
+      resize()
+      window.addEventListener('resize', resize)
+    })()
+  </script>
+</body>
+</html>
