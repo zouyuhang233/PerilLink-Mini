@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>穹脊守望者 — 开发博客</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0f1e;
+      color: #e0e6ff;
+      line-height: 1.8;
+    }
+    .header {
+      background: linear-gradient(135deg, #0a1628 0%, #1a1a3e 100%);
+      padding: 60px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0,212,255,0.15);
+    }
+    .header h1 {
+      font-size: 36px;
+      background: linear-gradient(90deg, #00d4ff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .header p { color: #8892b0; font-size: 16px; }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .post {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(0,212,255,0.1);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+    .post-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #6b7394;
+    }
+    .post-tag {
+      background: rgba(0,212,255,0.1);
+      color: #00d4ff;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .post h2 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      color: #e0e6ff;
+    }
+    .post p {
+      color: #8892b0;
+      margin-bottom: 16px;
+    }
+    .post ul {
+      color: #8892b0;
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+    .post li { margin-bottom: 8px; }
+    .post code {
+      background: rgba(0,212,255,0.08);
+      color: #00d4ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .back-link {
+      display: inline-block;
+      color: #00d4ff;
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #4a5568;
+      border-top: 1px solid rgba(0,212,255,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🛡️ 穹脊守望者 · 开发博客</h1>
+    <p>记录开发过程中的技术选型、架构设计与踩坑经验</p>
+  </div>
+
+  <div class="container">
+    <a href="https://github.com/zouyuhang233/PerilLink-Mini" class="back-link">← 返回 GitHub</a>
+
+    <article class="post">
+      <div class="post-meta">
+        <span>2026-06-14</span>
+        <span class="post-tag">架构设计</span>
+      </div>
+      <h2>V2.7.0：全局轨迹录制浮窗的设计与实现</h2>
+      <p>在小程序中实现跨页面持久显示的录制状态指示器，需要解决页面生命周期与状态持久化的矛盾。</p>
+      <ul>
+        <li><strong>问题</strong>：录制状态存储在页面 data 中，切换页面后状态丢失</li>
+        <li><strong>方案</strong>：将录制状态提升到 <code>app.globalData</code>，创建全局组件 <code>track-float</code></li>
+        <li><strong>实现</strong>：组件每秒从 globalData 同步状态，使用 <code>backdrop-filter: blur()</code> 实现毛玻璃效果</li>
+        <li><strong>效果</strong>：切换任何页面浮窗始终可见，点击展开详情面板</li>
+      </ul>
+    </article>
+
+    <article class="post">
+      <div class="post-meta">
+        <span>2026-06-14</span>
+        <span class="post-tag">实时通信</span>
+      </div>
+      <h2>SSE 实时推送在指挥中心大屏的应用</h2>
+      <p>指挥中心大屏需要实时接收位置、预警、设备等数据更新，我们选择了 Server-Sent Events 方案。</p>
+      <ul>
+        <li><strong>为什么不用 WebSocket</strong>：SSE 是单向推送，更简单可靠，自动重连</li>
+        <li><strong>实现</strong>：Express + SSE Hub 管理客户端连接，事件类型包括 location/alert/device/track/env</li>
+        <li><strong>降级方案</strong>：SSE 断开时自动切换为 5 秒轮询</li>
+        <li><strong>性能</strong>：支持多客户端同时连接，内存中维护连接池</li>
+      </ul>
+    </article>
+
+    <article class="post">
+      <div class="post-meta">
+        <span>2026-05-04</span>
+        <span class="post-tag">安全加固</span>
+      </div>
+      <h2>密码安全升级：从 SHA-256 到 scrypt</h2>
+      <p>为了提升密码存储安全性，我们将密码加密方案从 SHA-256 升级为 scrypt。</p>
+      <ul>
+        <li><strong>问题</strong>：SHA-256 速度快，容易被暴力破解</li>
+        <li><strong>方案</strong>：使用 Node.js 内置 <code>crypto.scryptSync</code>，带随机盐值</li>
+        <li><strong>兼容</strong>：旧版 SHA-256 密码登录时自动升级为 scrypt</li>
+        <li><strong>防护</strong>：登录验证使用 <code>timingSafeEqual</code> 防止时序攻击</li>
+      </ul>
+    </article>
+
+    <article class="post">
+      <div class="post-meta">
+        <span>2026-05-03</span>
+        <span class="post-tag">前端开发</span>
+      </div>
+      <h2>微信小程序 Skyline 渲染器踩坑记录</h2>
+      <p>在使用 Skyline 渲染器开发小程序时遇到了一些兼容性问题。</p>
+      <ul>
+        <li><strong>scroll-view 坍缩</strong>：作为根元素时高度坍缩为 0，需要 <code>page-wrap</code> + <code>scroll-view</code> 双层结构</li>
+        <li><strong>条件渲染</strong>：多个 <code>wx:if</code> 平级条件不生效，需要 <code>wx:elif</code> / <code>wx:else</code></li>
+        <li><strong>SVG 渲染</strong>：<code>&lt;image&gt;</code> 不支持 data URI，需要 Canvas 渲染 SVG 为 PNG</li>
+        <li><strong>样式隔离</strong>：组件 <code>styleIsolation: "apply-shared"</code> 允许页面样式影响组件</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 穹脊守望者 PerilLink · 险境互联 · 东华理工大学</p>
+  </div>
+</body>
+</html>
