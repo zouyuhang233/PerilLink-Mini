@@ -16,6 +16,16 @@
   border: 1rpx solid #F0F0F0;
 }
 
+.track-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
 .track-info { display: flex; flex-direction: column; gap: 6rpx; flex: 1; }
 .track-name { font-size: 26rpx; font-weight: 600; color: #1A1A2E; }
 .track-meta-row { display: flex; gap: 16rpx; align-items: center; }
@@ -34,3 +44,12 @@
 }
 
 .track-del:active { background: #FFF5F5; }
+
+/* ===== Night Mode ===== */
+.page-wrap.night .track-card { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .track-name { color: #E8E8F0; }
+.page-wrap.night .track-dur { color: #7EAADC; }
+.page-wrap.night .track-date { color: #6868A0; }
+.page-wrap.night .track-pts { color: #6868A0; }
+.page-wrap.night .track-del { color: #FF6B6B; border-color: #5A2030; }
+.page-wrap.night .track-del:active { background: #3A2030; }

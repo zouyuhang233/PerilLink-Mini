@@ -1,0 +1,45 @@
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <view class="status-bar" style="height: {{navHeight}}px;"></view>
+
+  <view class="chat-header" style="padding-right: {{capsuleRightRpx}}rpx;">
+    <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+    <text class="chat-title">{{friendName}}</text>
+    <view class="refresh-btn" bindtap="onRefresh"><icon name="refresh" size="{{22}}" /></view>
+  </view>
+
+  <scroll-view class="chat-body" scroll-y scroll-into-view="{{scrollToMsg}}" enhanced show-scrollbar="{{false}}" style="height: {{chatBodyHeight}}px;">
+    <view class="msg-list" wx:if="{{messages.length > 0}}">
+      <view wx:for="{{messages}}" wx:key="id">
+        <view class="time-sep" wx:if="{{item._type === 'time'}}" id="{{item.id}}">
+          <text class="time-text">{{item._label}}</text>
+        </view>
+        <view class="msg-row me" wx:elif="{{item._type === 'me'}}" id="{{item.id}}">
+          <view class="msg-bubble me-bubble">
+            <text class="msg-text me-text">{{item.content}}</text>
+          </view>
+          <view class="msg-avatar me-avatar"><text>{{myLetter}}</text></view>
+        </view>
+        <view class="msg-row other" wx:else id="{{item.id}}">
+          <view class="msg-avatar other-avatar"><text>{{item._letter}}</text></view>
+          <view class="msg-bubble other-bubble">
+            <text class="msg-text">{{item.content}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{messages.length === 0}}">
+      <view class="empty-avatar">{{friendLetter}}</view>
+      <text class="empty-title">{{friendName}}</text>
+      <text class="empty-desc">打招呼，开始聊天吧</text>
+    </view>
+  </scroll-view>
+
+  <view class="chat-footer">
+    <view class="input-wrap">
+      <input class="chat-input" placeholder="输入消息..." placeholder-style="color:#B0B0C0" value="{{inputMsg}}" bindinput="onInput" bindconfirm="send" confirm-type="send" />
+    </view>
+    <view class="send-btn {{inputMsg ? 'active' : ''}}" bindtap="send">
+      <text>发送</text>
+    </view>
+  </view>
+</view>

@@ -1,7 +1,9 @@
+const api = require('../../utils/api')
 const app = getApp()
 
 Page({
   data: {
+    nightMode: false,
     alerts: [],
     filterType: 'all',
     filters: [
@@ -9,33 +11,41 @@ Page({
       { key: 'active', label: '未处理' },
       { key: 'resolved', label: '已解除' }
     ],
-    statusBarHeight: 44
+    statusBarHeight: 44,
+    navHeight: 88,
+    capsuleRightRpx: 180
   },
 
   onLoad() {
-    this.setData({ statusBarHeight: app.globalData.statusBarHeight || 44 })
+    this.setData({
+      statusBarHeight: app.globalData.statusBarHeight || 44,
+      capsuleRightRpx: app.globalData.capsuleRightRpx || 180,
+      navHeight: app.globalData.navHeight || 88
+    })
   },
 
-  onShow() { this.loadAlerts() },
 
-  loadAlerts() {
-    const alerts = app.globalData.alerts || []
-    this.setData({ alerts: this._processAlerts(this._filterAlerts(alerts, this.data.filterType)) })
+  async onShow() {
+    this.setData({ nightMode: app.globalData.nightMode })
+    await this.loadAlerts()
   },
 
-  _filterAlerts(alerts, type) {
-    if (type === 'all') return alerts
-    return alerts.filter(a => a.status === type)
+  async loadAlerts() {
+    const status = this.data.filterType === 'all' ? '' : this.data.filterType
+    const res = await api.getAlertList(status)
+    if (res.code === 0) {
+      this.setData({ alerts: this._processAlerts(res.data.list || []) })
+    }
   },
 
   _processAlerts(alerts) {
-    const icons = { fall: '⬇', slip: '⚠', drown: '~', stray: '◉', help: 'SOS' }
-    const names = { fall: '跌落', slip: '滑坠', drown: '溺水倾向', stray: '掉队', help: '求助' }
+    const icons = { fall: 'drop', slip: 'warning', drown: 'wave', stray: 'lost', help: 'sos', env: 'temperature' }
+    const names = { fall: '跌落', slip: '滑坠', drown: '溺水倾向', stray: '掉队', help: '求助', env: '环境异常' }
     return alerts.map(a => ({
       ...a,
-      _icon: icons[a.type] || '⚠',
+      _icon: icons[a.type] || 'warning',
       _typeName: names[a.type] || '未知',
-      _timeStr: this._formatTime(a.timestamp)
+      _timeStr: this._formatTime(a.created_at)
     }))
   },
 
@@ -60,10 +70,10 @@ Page({
       title: '确认解除',
       content: '险情是否已处理完毕？',
       confirmText: '解除',
-      success: (r) => {
+      success: async (r) => {
         if (r.confirm) {
-          app.resolveAlert(id)
-          this.loadAlerts()
+          await api.resolveAlert(id)
+          await this.loadAlerts()
           wx.showToast({ title: '预警已解除', icon: 'none' })
         }
       }
@@ -72,7 +82,7 @@ Page({
 
   onAlertTap(e) {
     const id = e.currentTarget.dataset.id
-    const alert = this.data.alerts.find(a => a.id === id)
+    const alert = this.data.alerts.find(a => a.alert_id === id || a.id === id)
     if (alert && alert.status === 'active') this.resolveAlert(e)
   },
 
@@ -80,11 +90,12 @@ Page({
     wx.showModal({
       title: '清除记录', content: '清除所有预警记录？',
       confirmText: '清除',
-      success: (r) => {
+      success: async (r) => {
         if (r.confirm) {
-          app.globalData.alerts = []
-          wx.setStorageSync('alerts', [])
-          this.loadAlerts()
+          for (const a of this.data.alerts) {
+            await api.deleteAlert(a.alert_id || a.id).catch(() => {})
+          }
+          await this.loadAlerts()
           wx.showToast({ title: '已清除', icon: 'none' })
         }
       }

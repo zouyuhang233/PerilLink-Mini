@@ -1,50 +1,175 @@
-<view class="page">
-  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
-  <view class="section-header" style="padding-top: 0;">
-    <text class="h2">连接设备</text>
-  </view>
-
-  <!-- Scan Area -->
-  <view class="card">
-    <view class="scan-area">
-      <view class="scan-ring {{scanning ? '' : ''}}" wx:if="{{scanning}}"></view>
-      <view class="scan-icon" wx:else>⟳</view>
-      <text class="scan-title">{{scanning ? '正在扫描设备...' : '扫描附近设备'}}</text>
-      <text class="caption" style="margin-top: 8rpx;">{{scanning ? '请确保设备已开机并靠近手机' : '开始扫描穹脊守望者硬件'}}</text>
-      <view class="btn-primary btn-small" style="margin-top: 28rpx; width: auto;" bind:tap="startScan" wx:if="{{!scanning}}">开始扫描</view>
-      <view class="btn-outline btn-small" style="margin-top: 28rpx; width: auto;" bind:tap="stopScan" wx:if="{{scanning}}">停止扫描</view>
-    </view>
-  </view>
-
-  <!-- Device List -->
-  <view class="section-header" wx:if="{{devices.length > 0}}">
-    <text class="h3">发现 {{devices.length}} 个设备</text>
-  </view>
-
-  <view class="device-scan-list" wx:if="{{devices.length > 0}}">
-    <view class="scan-device" wx:for="{{devices}}" wx:key="deviceId" data-device="{{item}}" bind:tap="connectDevice">
-      <view class="scan-device-left">
-        <view class="scan-device-icon">⚙</view>
-        <view class="scan-device-texts">
-          <text class="scan-device-name">{{item.name}}</text>
-          <text class="scan-device-id">{{item.deviceId}}</text>
-        </view>
-      </view>
-      <view class="scan-device-right">
-        <view class="signal-bars">
-          <view class="bar {{item._bars >= 1 ? 'on' : ''}}"></view>
-          <view class="bar {{item._bars >= 2 ? 'on' : ''}}"></view>
-          <view class="bar {{item._bars >= 3 ? 'on' : ''}}"></view>
-          <view class="bar {{item._bars >= 4 ? 'on' : ''}}"></view>
-        </view>
-        <text class="scan-connect">连接</text>
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
+    <view class="section-header" style="padding-top: 0; padding-right: {{capsuleRightRpx}}rpx;">
+      <view style="display:flex;align-items:center;gap:12rpx;">
+        <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+        <text class="h2">连接设备</text>
       </view>
     </view>
-  </view>
 
-  <view wx:if="{{!scanning && devices.length === 0}}" class="empty-state">
-    <view class="empty-icon">⚙</view>
-    <text class="empty-text">暂无可用设备</text>
-    <text class="caption" style="margin-top: 8rpx;">确保设备已开机并靠近手机</text>
-  </view>
+    <!-- 云平台连接 -->
+    <view class="card cloud-card">
+      <view class="cloud-header">
+        <view class="cloud-icon-wrap {{cloudOffline ? 'offline' : ''}}">
+          <text class="cloud-icon">☁</text>
+        </view>
+        <view class="cloud-title-area">
+          <text class="cloud-title">OneNet 云平台</text>
+          <text class="cloud-status {{cloudConnected && !cloudOffline ? 'connected' : ''}} {{cloudOffline ? 'offline' : ''}}">
+            <text wx:if="{{!cloudConnected}}">未连接</text>
+            <text wx:elif="{{cloudOffline}}">设备离线</text>
+            <text wx:else>已连接</text>
+          </text>
+        </view>
+      </view>
+
+      <!-- WiFi 配置 -->
+      <view class="config-section" wx:if="{{!cloudConnected}}">
+        <text class="config-section-title">WiFi 配置</text>
+        <view class="cloud-config">
+          <view class="config-input-row">
+            <text class="config-label">WiFi 名称</text>
+            <input class="config-input" value="{{wifi.ssid}}" bindinput="onWifiInput" data-field="ssid" placeholder="WiFi名称" />
+          </view>
+          <view class="config-input-row">
+            <text class="config-label">WiFi 密码</text>
+            <input class="config-input" value="{{wifi.password}}" bindinput="onWifiInput" data-field="password" placeholder="WiFi密码" password="true" />
+          </view>
+        </view>
+      </view>
+
+      <!-- MQTT 配置 -->
+      <view class="config-section" wx:if="{{!cloudConnected}}">
+        <text class="config-section-title">MQTT 配置</text>
+        <view class="cloud-config">
+          <view class="config-input-row">
+            <text class="config-label">产品 ID</text>
+            <input class="config-input" value="{{config.productId}}" bindinput="onConfigInput" data-field="productId" placeholder="产品ID" />
+          </view>
+          <view class="config-input-row">
+            <text class="config-label">设备名称</text>
+            <input class="config-input" value="{{config.deviceName}}" bindinput="onConfigInput" data-field="deviceName" placeholder="设备名称" />
+          </view>
+          <view class="config-input-row">
+            <text class="config-label">Token</text>
+            <input class="config-input" value="{{config.token}}" bindinput="onConfigInput" data-field="token" placeholder="MQTT认证Token" />
+          </view>
+          <view class="config-input-row">
+            <text class="config-label">MQTT 地址</text>
+            <input class="config-input" value="{{config.mqttHost}}" bindinput="onConfigInput" data-field="mqttHost" placeholder="MQTT服务器" />
+          </view>
+          <view class="config-input-row">
+            <text class="config-label">端口</text>
+            <input class="config-input" value="{{config.mqttPort}}" bindinput="onConfigInput" data-field="mqttPort" placeholder="端口" type="number" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 连接按钮 -->
+      <view wx:if="{{!cloudConnected}}" style="margin-top: 24rpx;">
+        <view class="btn-primary btn-small" bind:tap="connectCloud">
+          {{connecting ? '连接中...' : '连接云平台'}}
+        </view>
+        <text class="caption" style="display:block; margin-top:12rpx; text-align:center;">连接后将自动配置ESP8266并订阅数据</text>
+      </view>
+
+      <!-- 实时数据 -->
+      <view class="cloud-data" wx:if="{{cloudConnected}}">
+        <text class="config-section-title">{{cloudOffline ? '设备离线 - 暂无数据' : '实时数据'}}</text>
+        <view class="data-grid">
+          <view class="data-item {{cloudOffline ? 'data-item-offline' : ''}}">
+            <text class="data-label">温度</text>
+            <text class="data-value">{{cloudOffline ? '--' : (cloudData.temperature || '--')}}°</text>
+          </view>
+          <view class="data-item {{cloudOffline ? 'data-item-offline' : ''}}">
+            <text class="data-label">湿度</text>
+            <text class="data-value">{{cloudOffline ? '--' : (cloudData.humidity || '--')}}%</text>
+          </view>
+          <view class="data-item {{cloudOffline ? 'data-item-offline' : ''}}">
+            <text class="data-label">海拔</text>
+            <text class="data-value">{{cloudOffline ? '--' : (cloudData.altitude || '--')}}m</text>
+          </view>
+          <view class="data-item {{cloudOffline ? 'data-item-offline' : ''}}">
+            <text class="data-label">电量</text>
+            <text class="data-value">{{cloudOffline ? '--' : (cloudData.battery || '--')}}%</text>
+          </view>
+        </view>
+
+        <!-- AT 指令日志 -->
+        <view class="at-log-section">
+          <text class="config-section-title">AT 指令日志</text>
+          <scroll-view class="at-log-scroll" scroll-y scroll-into-view="{{logBottomId}}">
+            <view class="at-log-item" wx:for="{{atLogs}}" wx:key="id" id="{{item.id}}">
+              <text class="at-log-dir {{item.dir === 'TX' ? 'tx' : 'rx'}}">{{item.dir}}</text>
+              <text class="at-log-cmd">{{item.cmd}}</text>
+            </view>
+            <view id="log-bottom"></view>
+          </scroll-view>
+        </view>
+
+        <view class="data-meta">
+          <text class="data-time">更新: {{cloudData.updateTime || '--'}}</text>
+          <view style="display:flex;gap:12rpx;">
+            <view class="refresh-btn" bind:tap="refreshCloudData">
+              <text class="refresh-text">刷新</text>
+            </view>
+            <view class="refresh-btn" bind:tap="publishData">
+              <text class="refresh-text">上报数据</text>
+            </view>
+          </view>
+        </view>
+        <view class="btn-outline btn-small" style="margin-top: 16rpx;" bind:tap="disconnectCloud">断开连接</view>
+      </view>
+    </view>
+
+    <!-- 蓝牙扫描 -->
+    <view class="section-header">
+      <text class="h3">蓝牙设备</text>
+    </view>
+
+    <view class="card">
+      <view class="scan-area">
+        <view class="scan-ring" wx:if="{{scanning}}"></view>
+        <view class="scan-icon" wx:else><text class="scan-icon-text">📡</text></view>
+        <text class="scan-title">{{scanning ? '正在扫描设备...' : '扫描附近设备'}}</text>
+        <text class="caption" style="margin-top: 8rpx;">{{scanning ? '请确保设备已开机并靠近手机' : '开始扫描穹脊守望者硬件'}}</text>
+        <view class="btn-primary btn-small" style="margin-top: 28rpx; width: auto;" bind:tap="startScan" wx:if="{{!scanning}}">开始扫描</view>
+        <view class="btn-outline btn-small" style="margin-top: 28rpx; width: auto;" bind:tap="stopScan" wx:if="{{scanning}}">停止扫描</view>
+      </view>
+    </view>
+
+    <view class="section-header" wx:if="{{devices.length > 0}}">
+      <text class="h3">发现 {{devices.length}} 个设备</text>
+    </view>
+
+    <view class="device-scan-list" wx:if="{{devices.length > 0}}">
+      <view class="scan-device" wx:for="{{devices}}" wx:key="deviceId" data-device="{{item}}" bind:tap="connectDevice">
+        <view class="scan-device-left">
+          <view class="scan-device-icon"><text class="device-icon-text">⌚</text></view>
+          <view class="scan-device-texts">
+            <text class="scan-device-name">{{item.name}}</text>
+            <text class="scan-device-id">{{item.deviceId}}</text>
+          </view>
+        </view>
+        <view class="scan-device-right">
+          <view class="signal-bars">
+            <view class="bar {{item._bars >= 1 ? 'on' : ''}}"></view>
+            <view class="bar {{item._bars >= 2 ? 'on' : ''}}"></view>
+            <view class="bar {{item._bars >= 3 ? 'on' : ''}}"></view>
+            <view class="bar {{item._bars >= 4 ? 'on' : ''}}"></view>
+          </view>
+          <text class="scan-connect">连接</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!scanning && devices.length === 0}}" class="empty-state">
+      <view class="empty-icon"><text class="empty-icon-text">🔍</text></view>
+      <text class="empty-text">暂无可用设备</text>
+      <text class="caption" style="margin-top: 8rpx;">确保设备已开机并靠近手机</text>
+    </view>
+
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
 </view>

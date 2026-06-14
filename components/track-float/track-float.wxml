@@ -1,0 +1,34 @@
+<view class="track-float-root {{nightMode ? 'night' : ''}}">
+  <!-- 收起状态：悬浮胶囊条 -->
+  <view class="track-bar" wx:if="{{tracking && !expanded}}" bind:tap="onBarTap">
+    <view class="track-bar-dot"></view>
+    <text class="track-bar-time">录制中 {{trackTime}}</text>
+    <view class="track-bar-stop" catch:tap="onStopTracking">
+      <text>停止</text>
+    </view>
+  </view>
+
+  <!-- 展开状态：详情面板 -->
+  <block wx:if="{{tracking && expanded}}">
+    <view class="track-overlay" bind:tap="onOverlayTap"></view>
+    <view class="track-panel">
+      <view class="track-panel-header">
+        <view class="track-panel-dot"></view>
+        <text class="track-panel-title">轨迹录制中</text>
+        <view class="track-panel-close" bind:tap="onCollapse">
+          <text>✕</text>
+        </view>
+      </view>
+      <view class="track-panel-time">{{trackTime}}</view>
+      <view class="track-panel-hint">GPS 持续记录中，切换页面录制不会中断</view>
+      <view class="track-panel-actions">
+        <view class="track-panel-btn track-panel-btn-team" bind:tap="onGoTeam">
+          <text>前往团队</text>
+        </view>
+        <view class="track-panel-btn track-panel-btn-stop" bind:tap="onStopTracking">
+          <text>停止录制</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

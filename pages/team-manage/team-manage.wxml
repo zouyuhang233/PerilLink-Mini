@@ -1,58 +1,95 @@
-<view class="page">
-  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
-  <view class="section-header" style="padding-top: 0;">
-    <text class="h2">团队管理</text>
-  </view>
-
-  <!-- Team Info -->
-  <view class="card" wx:if="{{teamInfo}}">
-    <view class="team-header-row">
-      <text class="h3">{{teamInfo.name}}</text>
-      <text class="badge {{teamInfo.isLeader ? 'badge-primary' : 'badge-accent'}}">{{teamInfo.isLeader ? '队长' : '队员'}}</text>
-    </view>
-    <view class="team-code-box">
-      <text class="team-code-lbl">团队码</text>
-      <text class="team-code-val">{{teamInfo.code}}</text>
-    </view>
-    <view class="btn-danger btn-small" bind:tap="leaveTeam" style="width: auto;">退出团队</view>
-  </view>
-
-  <!-- No Team -->
-  <view class="card" wx:else>
-    <view class="empty-state" style="padding: 32rpx 0;">
-      <view class="empty-icon">◉</view>
-      <text class="empty-text">未加入团队</text>
-      <text class="caption" style="margin-top: 8rpx;">创建团队或输入团队码加入</text>
-      <view class="btn-primary btn-small" style="margin-top: 28rpx;" bind:tap="showCreateForm">创建团队</view>
-      <view class="btn-outline btn-small" style="margin-top: 14rpx;" bind:tap="showJoinForm">加入团队</view>
-    </view>
-  </view>
-
-  <!-- Create Form -->
-  <view class="card" wx:if="{{showCreate}}">
-    <text class="h3" style="margin-bottom: 20rpx;">创建团队</text>
-    <input class="form-input" placeholder="输入团队名称" value="{{newTeamName}}" bind:input="onTeamNameInput" maxlength="20" />
-    <view class="btn-primary btn-small" style="margin-top: 20rpx;" bind:tap="onCreateTeam">立即创建</view>
-  </view>
-
-  <!-- Join Form -->
-  <view class="card" wx:if="{{showJoin}}">
-    <text class="h3" style="margin-bottom: 20rpx;">加入团队</text>
-    <input class="form-input" placeholder="输入6位团队码" value="{{joinCode}}" bind:input="onJoinCodeInput" maxlength="8" />
-    <view class="btn-primary btn-small" style="margin-top: 20rpx;" bind:tap="onJoinTeam">加入团队</view>
-  </view>
-
-  <!-- Members -->
-  <view class="section-header" wx:if="{{members.length > 0}}">
-    <text class="h3">团队成员 ({{members.length}})</text>
-  </view>
-  <view class="card" wx:if="{{members.length > 0}}" style="margin-top: 0; padding: 0;">
-    <view class="member-row" wx:for="{{members}}" wx:key="index" style="padding: 24rpx 32rpx;">
-      <view class="member-avatar">{{item.nickName ? item.nickName[0] : '?'}}</view>
-      <view class="member-info">
-        <text class="member-name">{{item.nickName || '队员'}}</text>
-        <text class="member-role-tag">{{item.role === 'leader' ? '队长' : '队员'}}</text>
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
+    <view class="section-header" style="padding-top: 0; padding-right: {{capsuleRightRpx}}rpx;">
+      <view style="display:flex;align-items:center;gap:12rpx;">
+        <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+        <text class="h2">团队管理</text>
       </view>
     </view>
-  </view>
+
+    <!-- Team Info -->
+    <view class="card" wx:if="{{teamInfo}}">
+      <view class="team-header-row">
+        <text class="h3">{{teamInfo.name}}</text>
+        <text class="badge {{myRole === 'leader' ? 'badge-primary' : 'badge-accent'}}">{{myRole === 'leader' ? '队长' : '队员'}}</text>
+      </view>
+      <view class="team-code-box" bindtap="copyTeamCode">
+        <text class="team-code-lbl">6位邀请码</text>
+        <text class="team-code-val">{{teamInfo.team_code}}</text>
+        <text class="copy-hint">点击复制</text>
+      </view>
+      <view class="team-actions">
+        <view class="btn-outline btn-small" bindtap="toggleApplications" wx:if="{{myRole === 'leader'}}">处理申请</view>
+        <view class="btn-primary btn-small" bindtap="applyForLeader" wx:if="{{myRole === 'member'}}">申请成为队长</view>
+        <view class="btn-danger btn-small" bindtap="leaveTeam">退出队伍</view>
+        <view class="btn-danger btn-small" bindtap="disbandTeam" wx:if="{{myRole === 'leader'}}">解散队伍</view>
+      </view>
+    </view>
+
+    <!-- No Team -->
+    <view class="card" wx:else>
+      <view class="empty-state" style="padding: 32rpx 0;">
+        <view class="empty-icon"><icon name="team" size="{{48}}" /></view>
+        <text class="empty-text">未加入团队</text>
+        <text class="caption" style="margin-top: 8rpx;">创建队伍或输入6位邀请码加入</text>
+        <text class="caption" style="margin-top: 4rpx; color: #FF6B35;">每人只能加入一个团队</text>
+        <view class="btn-primary btn-small" style="margin-top: 28rpx;" bindtap="showCreateForm">创建队伍</view>
+        <view class="btn-outline btn-small" style="margin-top: 14rpx;" bindtap="showJoinForm">加入队伍</view>
+      </view>
+    </view>
+
+    <!-- Create Form -->
+    <view class="card" wx:if="{{showCreate}}">
+      <text class="h3" style="margin-bottom: 20rpx;">创建队伍</text>
+      <input class="form-input" placeholder="输入队伍名称" value="{{newTeamName}}" bindinput="onTeamNameInput" maxlength="20" />
+      <view class="btn-primary btn-small" style="margin-top: 20rpx;" bindtap="onCreateTeam">立即创建</view>
+    </view>
+
+    <!-- Join Form -->
+    <view class="card" wx:if="{{showJoin && !teamInfo}}">
+      <text class="h3" style="margin-bottom: 20rpx;">加入队伍</text>
+      <input class="form-input" placeholder="输入6位邀请码" value="{{joinCode}}" bindinput="onJoinCodeInput" maxlength="6" />
+      <view class="btn-primary btn-small" style="margin-top: 20rpx;" bindtap="onJoinTeam">加入队伍</view>
+    </view>
+
+    <!-- Leader Applications -->
+    <view class="card" wx:if="{{showApplications}}">
+      <text class="h3" style="margin-bottom: 20rpx;">队长申请</text>
+      <view wx:if="{{applications.length > 0}}">
+        <view class="member-row" wx:for="{{applications}}" wx:key="id">
+          <view class="member-avatar">{{item.nick_name ? item.nick_name[0] : '?'}}</view>
+          <view class="member-info">
+            <text class="member-name">{{item.nick_name || item.username}}</text>
+            <text class="caption">申请成为队长</text>
+          </view>
+          <view class="app-actions">
+            <view class="btn-primary btn-tiny" bindtap="handleApp" data-id="{{item.id}}" data-action="approve">同意</view>
+            <view class="btn-outline btn-tiny" bindtap="handleApp" data-id="{{item.id}}" data-action="reject">拒绝</view>
+          </view>
+        </view>
+      </view>
+      <view wx:else style="padding: 16rpx 0; text-align: center;">
+        <text class="caption">暂无待处理的队长申请</text>
+      </view>
+    </view>
+
+    <!-- Members -->
+    <view class="section-header" wx:if="{{members.length > 0}}">
+      <text class="h3">队伍成员 ({{members.length}})</text>
+    </view>
+    <view class="card" wx:if="{{members.length > 0}}" style="margin-top: 0; padding: 0;">
+      <view class="member-row" wx:for="{{members}}" wx:key="id">
+        <image class="member-avatar-img" src="{{item.avatar_url}}" mode="aspectFill" wx:if="{{item.avatar_url}}"></image>
+        <view class="member-avatar" wx:else>{{item.nick_name ? item.nick_name[0] : '?'}}</view>
+        <view class="member-info">
+          <text class="member-name">{{item.nick_name || item.username || '队员'}}</text>
+          <text class="member-role-tag">{{item.role === 'leader' ? '队长' : '队员'}}</text>
+        </view>
+        <view class="btn-danger btn-tiny" wx:if="{{myRole === 'leader' && item.role !== 'leader'}}" bindtap="removeMember" data-id="{{item.id}}">移除</view>
+      </view>
+    </view>
+
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
 </view>

@@ -1,0 +1,88 @@
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
+    <view class="section-header" style="padding-top: 0; padding-right: {{capsuleRightRpx}}rpx;">
+      <view style="display:flex;align-items:center;gap:12rpx;">
+        <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+        <text class="h2">紧急联系人</text>
+      </view>
+    </view>
+
+    <!-- Description -->
+    <view class="card" style="margin-top: 0;">
+      <text class="caption" style="line-height: 1.8;">
+        设置紧急联系人后，SOS 求助将通知队伍所有成员和紧急联系人。可从好友列表中快速添加。
+      </text>
+    </view>
+
+    <!-- Contact List -->
+    <view wx:if="{{contacts.length > 0}}" class="card" style="margin-top: 0; padding: 0;">
+      <view class="contact-item" wx:for="{{contacts}}" wx:key="id">
+        <view class="contact-avatar">{{item.name[0]}}</view>
+        <view class="contact-info">
+          <text class="contact-name">{{item.name}}</text>
+          <text class="contact-detail" wx:if="{{item.email}}">{{item.email}}</text>
+          <text class="contact-detail" wx:if="{{item.phone}}">{{item.phone}}</text>
+          <text class="contact-detail" wx:if="{{item.friend_id}}">好友</text>
+        </view>
+        <view class="contact-del" bind:tap="deleteContact" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state" style="padding: 60rpx 0;">
+      <view class="empty-icon"><icon name="warning" size="{{48}}" /></view>
+      <text class="empty-text">暂无紧急联系人</text>
+      <text class="caption" style="margin-top: 8rpx;">添加好友作为紧急联系人，SOS 时自动通知</text>
+    </view>
+
+    <!-- Add Buttons -->
+    <view class="card" style="margin-top: 0; display: flex; gap: 16rpx;">
+      <view class="btn-primary btn-small" style="flex: 1;" bind:tap="showFriendPicker">从好友添加</view>
+      <view class="btn-outline btn-small" style="flex: 1;" bind:tap="showAddForm">手动添加</view>
+    </view>
+
+    <!-- Add Form (manual) -->
+    <view class="card" wx:if="{{showAdd}}" style="margin-top: 0;">
+      <text class="h3" style="margin-bottom: 20rpx;">手动添加联系人</text>
+      <input class="form-input" placeholder="姓名（必填）" value="{{newName}}" bind:input="onNameInput" maxlength="20" />
+      <input class="form-input" placeholder="邮箱地址" value="{{newEmail}}" bind:input="onEmailInput" type="text" style="margin-top: 16rpx;" />
+      <input class="form-input" placeholder="手机号码" value="{{newPhone}}" bind:input="onPhoneInput" type="number" style="margin-top: 16rpx;" />
+      <view style="display: flex; gap: 16rpx; margin-top: 20rpx;">
+        <view class="btn-primary btn-small" style="flex: 1;" bind:tap="addContact">确认添加</view>
+        <view class="btn-ghost btn-small" style="flex: 1;" bind:tap="hideAddForm">取消</view>
+      </view>
+    </view>
+
+    <!-- SOS Test -->
+    <view class="section-header" wx:if="{{contacts.length > 0}}"><text class="h3">测试</text></view>
+    <view class="card" wx:if="{{contacts.length > 0}}" style="margin-top: 0;">
+      <text class="caption" style="margin-bottom: 16rpx; display: block;">点击测试 SOS 求助（通知队伍所有成员 + 紧急联系人）</text>
+      <view class="btn-danger btn-small" style="width: auto;" bind:tap="testSOS">SOS 紧急求助测试</view>
+    </view>
+
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+
+  <!-- Friend Picker Panel -->
+  <view class="picker-mask" wx:if="{{showFriendPicker}}" bindtap="hideFriendPicker"></view>
+  <view class="picker-panel {{showFriendPicker ? 'show' : ''}}" catchtap="">
+    <view class="picker-header">
+      <text class="h3">选择好友</text>
+      <text class="picker-close" bindtap="hideFriendPicker">关闭</text>
+    </view>
+    <scroll-view class="picker-list" scroll-y>
+      <view class="picker-item" wx:for="{{friends}}" wx:key="id"
+        bindtap="selectFriend" data-id="{{item.id}}" data-name="{{item._name}}">
+        <view class="picker-avatar">{{item._letter}}</view>
+        <view class="picker-info">
+          <text class="picker-name">{{item._name}}</text>
+          <text class="picker-account">账号: {{item.username}}</text>
+        </view>
+        <text class="picker-arrow">›</text>
+      </view>
+      <view class="empty" wx:if="{{friends.length === 0}}" style="padding: 60rpx 0;">
+        <text class="empty-text">暂无好友，请先添加好友</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,117 @@
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
+
+    <view class="header" style="padding-right: {{capsuleRightRpx}}rpx;">
+      <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+      <text class="h2">个人信息</text>
+      <view style="width: 60rpx;"></view>
+    </view>
+
+    <!-- 头像 -->
+    <view class="card" bindtap="showAvatarEdit">
+      <view class="info-row">
+        <text class="info-label">头像</text>
+        <view class="info-right">
+          <image class="avatar-img" src="{{_avatarUrl}}" mode="aspectFill" wx:if="{{_avatarUrl}}"></image>
+          <view class="avatar-circle" wx:else>{{_avatarLetter}}</view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 昵称 -->
+    <view class="card" bindtap="showNicknameEdit">
+      <view class="info-row">
+        <text class="info-label">昵称</text>
+        <view class="info-right">
+          <text class="info-value">{{userInfo.nick_name || '未设置'}}</text>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 账号 -->
+    <view class="card">
+      <view class="info-row">
+        <text class="info-label">账号</text>
+        <view class="info-right">
+          <text class="info-value">{{userInfo.username}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 用户ID -->
+    <view class="card">
+      <view class="info-row">
+        <text class="info-label">用户ID</text>
+        <view class="info-right">
+          <text class="info-value dim">{{userInfo.id}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 注册时间 -->
+    <view class="card">
+      <view class="info-row">
+        <text class="info-label">注册时间</text>
+        <view class="info-right">
+          <text class="info-value dim">{{userInfo.created_at}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 修改密码 -->
+    <view class="card" bindtap="showPasswordEdit">
+      <view class="info-row">
+        <text class="info-label">修改密码</text>
+        <view class="info-right">
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view style="height: 80rpx;"></view>
+  </scroll-view>
+
+  <!-- 编辑昵称弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditNickname}}" bindtap="hideNicknameEdit"></view>
+  <view class="modal-box {{showEditNickname ? 'show' : ''}}" catchtap="">
+    <text class="modal-title">修改昵称</text>
+    <input class="form-input" placeholder="输入新昵称" value="{{editNickname}}" bindinput="onNicknameInput" maxlength="12" />
+    <view class="modal-btns">
+      <view class="btn-ghost btn-small" bindtap="hideNicknameEdit">取消</view>
+      <view class="btn-primary btn-small" bindtap="saveNickname">保存</view>
+    </view>
+  </view>
+
+  <!-- 编辑头像弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditAvatar}}" bindtap="hideAvatarEdit"></view>
+  <view class="modal-box {{showEditAvatar ? 'show' : ''}}" catchtap="">
+    <text class="modal-title">修改头像</text>
+    <view class="avatar-pick-area">
+      <button class="avatar-pick-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image class="avatar-pick-img" src="{{editAvatarUrl}}" mode="aspectFill" wx:if="{{editAvatarUrl}}"></image>
+        <view class="avatar-pick-placeholder" wx:else><text style="font-size: 48rpx;">+</text></view>
+      </button>
+      <text class="caption">点击选择头像</text>
+    </view>
+    <view class="modal-btns">
+      <view class="btn-ghost btn-small" bindtap="hideAvatarEdit">取消</view>
+      <view class="btn-primary btn-small" bindtap="saveAvatar">保存</view>
+    </view>
+  </view>
+
+  <!-- 修改密码弹窗 -->
+  <view class="modal-mask" wx:if="{{showChangePassword}}" bindtap="hidePasswordEdit"></view>
+  <view class="modal-box {{showChangePassword ? 'show' : ''}}" catchtap="">
+    <text class="modal-title">修改密码</text>
+    <input class="form-input" type="password" placeholder="当前密码" value="{{oldPassword}}" bindinput="onOldPwdInput" />
+    <input class="form-input" type="password" placeholder="新密码（至少6位）" value="{{newPassword}}" bindinput="onNewPwdInput" />
+    <input class="form-input" type="password" placeholder="确认新密码" value="{{confirmPassword}}" bindinput="onConfirmPwdInput" />
+    <view class="modal-btns">
+      <view class="btn-ghost btn-small" bindtap="hidePasswordEdit">取消</view>
+      <view class="btn-primary btn-small" bindtap="savePassword">保存</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,133 @@
+.page-wrap {
+  min-height: 100vh;
+  background: #F5F5F8;
+}
+
+.status-bar {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx 12rpx;
+}
+
+.back-btn {
+  font-size: 36rpx;
+  color: #1A3A5C;
+  padding: 8rpx 16rpx 8rpx 0;
+  width: 60rpx;
+}
+
+.h2 {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+  flex: 1;
+  text-align: center;
+}
+
+/* Map */
+.map-container {
+  margin: 0 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.track-map {
+  width: 100%;
+  height: 480rpx;
+}
+
+/* Info */
+.info-cards {
+  margin: 24rpx;
+}
+
+.info-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.info-val {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.info-lbl {
+  display: block;
+  font-size: 22rpx;
+  color: #B0B0C0;
+  margin-top: 8rpx;
+}
+
+.info-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.info-mini {
+  flex: 1;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.info-mini-val {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A3A5C;
+}
+
+.info-mini-lbl {
+  display: block;
+  font-size: 20rpx;
+  color: #B0B0C0;
+  margin-top: 6rpx;
+}
+
+.caption {
+  font-size: 26rpx;
+  color: #B0B0C0;
+}
+
+/* Night */
+.page-wrap.night { background: #0D1117; }
+.page-wrap.night .h2 { color: #E6EDF3; }
+.page-wrap.night .back-btn { color: #58A6FF; }
+.page-wrap.night .info-card { background: #161B22; }
+.page-wrap.night .info-val { color: #E6EDF3; }
+.page-wrap.night .info-mini { background: #161B22; }
+.page-wrap.night .info-mini-val { color: #58A6FF; }
+.page-wrap.night .weather-card { background: #161B22; }
+
+/* 天气卡片 */
+.weather-card {
+  margin: 20rpx 32rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.weather-row {
+  display: flex;
+  align-items: center;
+}
+.weather-icon { font-size: 48rpx; margin-right: 20rpx; }
+.weather-info { flex: 1; }
+.weather-temp { font-size: 36rpx; font-weight: 600; color: #1A1A2E; }
+.weather-desc { font-size: 24rpx; color: #666; margin-left: 12rpx; }
+.weather-detail { display: flex; flex-direction: column; align-items: flex-end; gap: 6rpx; }
+.weather-item { font-size: 22rpx; color: #888; }

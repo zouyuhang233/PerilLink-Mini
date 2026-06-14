@@ -20,3 +20,11 @@
 .about-row { display: flex; justify-content: space-between; align-items: center; }
 .about-key { font-size: 26rpx; color: #8E8E9E; }
 .about-val { font-size: 26rpx; color: #1A1A2E; font-weight: 500; }
+
+/* ===== Night Mode ===== */
+.page-wrap.night .vol-track { background: #333355; }
+.page-wrap.night .vol-fill { background: #7EAADC; }
+.page-wrap.night .vol-lbl { color: #6868A0; }
+.page-wrap.night .vol-lbl.on { color: #7EAADC; }
+.page-wrap.night .about-key { color: #6868A0; }
+.page-wrap.night .about-val { color: #E8E8F0; }

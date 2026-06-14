@@ -1,0 +1,86 @@
+.version-list {
+  padding: 0 32rpx;
+}
+
+.version-card {
+  margin-bottom: 24rpx;
+  border-left: 6rpx solid var(--border);
+}
+
+.version-card.current {
+  border-left-color: var(--primary);
+}
+
+.version-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.version-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.version-tag {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.version-date {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+.version-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.change-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.change-tag {
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+
+.change-icon {
+  width: 28rpx;
+  height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.change-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== Night Mode ===== */
+.page-wrap.night .version-card {
+  border-left-color: #3A3A5A;
+}
+
+.page-wrap.night .version-card.current {
+  border-left-color: #7EAADC;
+}
+
+.page-wrap.night .version-tag {
+  color: #E8E8F0;
+}
+
+.page-wrap.night .change-text {
+  color: #9898B0;
+}

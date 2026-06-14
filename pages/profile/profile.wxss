@@ -44,9 +44,66 @@
 .mini-lbl { font-size: 20rpx; color: #B0B0C0; }
 .mini-divider { width: 1rpx; height: 40rpx; background: #F0F0F0; }
 
+/* ===== Avatar Edit ===== */
+.avatar-edit-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  background: #F5F5F5;
+  border: 2rpx dashed #D0D0D0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: normal;
+}
+
+.avatar-edit-btn::after { border: none; }
+
+.avatar-edit-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+}
+
+.avatar-edit-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #B0B0C0;
+  font-size: 48rpx;
+}
+
+/* ===== Menu Icon ===== */
+.menu-item-icon {
+  width: 36rpx;
+  height: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 2rpx;
+}
+
 /* ===== Logout ===== */
 .logout-area {
   display: flex;
   justify-content: center;
   padding: 48rpx 0;
 }
+
+/* ===== Night Mode ===== */
+.page-wrap.night .profile-avatar { background: #333355; }
+.page-wrap.night .profile-avatar-fallback { background: #333355; color: #7EAADC; }
+.page-wrap.night .profile-name { color: #E8E8F0; }
+.page-wrap.night .profile-status { color: #6868A0; }
+.page-wrap.night .stats-mini { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .mini-num { color: #7EAADC; }
+.page-wrap.night .mini-lbl { color: #6868A0; }
+.page-wrap.night .mini-divider { background: #3A3A5A; }
+.page-wrap.night .avatar-edit-btn { background: #333355; border-color: #4A4A6A; }
+.page-wrap.night .avatar-edit-img { border-radius: 50%; }
+.page-wrap.night .avatar-edit-placeholder { color: #6868A0; }

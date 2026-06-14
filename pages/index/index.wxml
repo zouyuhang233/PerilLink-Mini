@@ -1,131 +1,172 @@
-<view class="page">
-  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
 
-  <!-- Greeting Header -->
-  <view class="user-header">
-    <view class="user-avatar-wrap">
-      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}"></image>
-      <view class="user-avatar user-avatar-fallback" wx:else>{{userInfo.nickName ? userInfo.nickName[0] : '?'}}</view>
+    <!-- Greeting Header -->
+    <view class="user-header" style="padding-right: {{capsuleRightRpx}}rpx;">
+      <view class="user-avatar-wrap">
+        <image class="user-avatar" src="{{_avatarUrl}}" mode="aspectFill" wx:if="{{_avatarUrl}}"></image>
+        <view class="user-avatar user-avatar-fallback" wx:else>{{_avatarLetter}}</view>
+      </view>
+      <view class="user-info">
+        <text class="user-greeting">{{greeting}}，{{_nickName}}</text>
+        <text class="user-device-status">
+          <text wx:if="{{cloudConnected && !cloudOffline}}" style="color:#34A853;">☁ 云平台已连接</text>
+          <text wx:elif="{{cloudConnected && cloudOffline}}" style="color:#E53935;">☁ 设备离线</text>
+          <text wx:elif="{{deviceConnected}}">设备已连接 · {{deviceName}}</text>
+          <text wx:else style="color:#8E8E9E;">未连接</text>
+        </text>
+      </view>
     </view>
-    <view class="user-info">
-      <text class="user-greeting">{{greeting}}，{{userInfo.nickName || '登山者'}}</text>
-      <text class="user-device-status">{{deviceConnected ? '设备已连接 · ' + deviceName : '设备未连接'}}</text>
-    </view>
-  </view>
 
-  <!-- Environmental Monitoring -->
-  <view class="env-grid" wx:if="{{deviceConnected}}">
-    <view class="env-item">
-      <view class="env-icon-wrap">
-        <text class="env-icon">🌡</text>
-      </view>
-      <text class="env-value">{{envData.temperature}}°</text>
-      <text class="env-label">温度</text>
+    <!-- Environmental Monitoring (仅云平台在线时显示真实数据) -->
+    <view class="env-section-header" style="padding-right: {{capsuleRightRpx}}rpx;" wx:if="{{cloudConnected && !cloudOffline}}">
+      <text class="env-section-title">实时环境数据</text>
+      <text class="env-source">OneNet</text>
     </view>
-    <view class="env-item">
-      <view class="env-icon-wrap">
-        <text class="env-icon">💧</text>
-      </view>
-      <text class="env-value">{{envData.humidity}}%</text>
-      <text class="env-label">湿度</text>
+    <view class="env-section-header" style="padding-right: {{capsuleRightRpx}}rpx;" wx:elif="{{cloudConnected && cloudOffline}}">
+      <text class="env-section-title">云平台设备离线</text>
+      <text class="env-source offline">离线</text>
     </view>
-    <view class="env-item">
-      <view class="env-icon-wrap">
-        <text class="env-icon">⛰</text>
-      </view>
-      <text class="env-value">{{envData.altitude}}</text>
-      <text class="env-label">海拔(m)</text>
+    <view class="env-section-header" style="padding-right: {{capsuleRightRpx}}rpx;" wx:else>
+      <text class="env-section-title">环境数据</text>
     </view>
-    <view class="env-item">
-      <view class="env-icon-wrap">
-        <text class="env-icon">◉</text>
+    <view class="env-grid">
+      <view class="env-item">
+        <view class="env-icon-wrap">
+          <icon name="temperature" size="{{28}}" />
+        </view>
+        <text class="env-value {{cloudConnected && !cloudOffline ? '' : 'env-dim'}}">{{cloudConnected && !cloudOffline ? envData.temperature : '--'}}°</text>
+        <text class="env-label">温度</text>
       </view>
-      <text class="env-value {{envData.oxygen < 85 ? 'env-warn' : ''}}">{{envData.oxygen}}%</text>
-      <text class="env-label">血氧</text>
+      <view class="env-item">
+        <view class="env-icon-wrap">
+          <icon name="humidity" size="{{28}}" />
+        </view>
+        <text class="env-value {{cloudConnected && !cloudOffline ? '' : 'env-dim'}}">{{cloudConnected && !cloudOffline ? envData.humidity : '--'}}%</text>
+        <text class="env-label">湿度</text>
+      </view>
+      <view class="env-item">
+        <view class="env-icon-wrap">
+          <icon name="altitude" size="{{28}}" />
+        </view>
+        <text class="env-value {{cloudConnected && !cloudOffline ? '' : 'env-dim'}}">{{cloudConnected && !cloudOffline ? envData.altitude : '--'}}</text>
+        <text class="env-label">海拔(m)</text>
+      </view>
+      <view class="env-item">
+        <view class="env-icon-wrap">
+          <icon name="battery" size="{{28}}" />
+        </view>
+        <text class="env-value {{battery !== '--' && battery <= 20 ? 'env-warn' : (battery === '--' ? 'env-dim' : '')}}">{{battery === '--' ? '--' : battery + '%'}}</text>
+        <text class="env-label">电量</text>
+      </view>
     </view>
-  </view>
 
-  <!-- Quick Stats -->
-  <view class="stats-row">
-    <view class="stat-item" bind:tap="navigateTo" data-url="/pages/team/team">
-      <text class="stat-num">{{teamCount}}</text>
-      <text class="stat-lbl">团队成员</text>
+    <!-- Quick Stats -->
+    <view class="stats-row">
+      <view class="stat-item" bind:tap="navigateTo" data-url="/pages/team/team">
+        <text class="stat-num">{{teamCount}}</text>
+        <text class="stat-lbl">团队成员</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bind:tap="navigateTo" data-url="/pages/alerts/alerts">
+        <text class="stat-num" style="color: {{activeAlerts > 0 ? '#E53935' : '#1A3A5C'}}">{{activeAlerts}}</text>
+        <text class="stat-lbl">待处理预警</text>
+        <view wx:if="{{activeAlerts > 0}}" class="stat-dot"></view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bind:tap="navigateTo" data-url="/pages/tracks/tracks">
+        <text class="stat-num">{{stats.totalTracks}}</text>
+        <text class="stat-lbl">轨迹记录</text>
+      </view>
     </view>
-    <view class="stat-divider"></view>
-    <view class="stat-item" bind:tap="navigateTo" data-url="/pages/alerts/alerts">
-      <text class="stat-num" style="color: {{activeAlerts > 0 ? '#E53935' : '#1A3A5C'}}">{{activeAlerts}}</text>
-      <text class="stat-lbl">待处理预警</text>
-      <view wx:if="{{activeAlerts > 0}}" class="stat-dot"></view>
-    </view>
-    <view class="stat-divider"></view>
-    <view class="stat-item" bind:tap="navigateTo" data-url="/pages/tracks/tracks">
-      <text class="stat-num">{{stats.totalTracks}}</text>
-      <text class="stat-lbl">轨迹记录</text>
-    </view>
-  </view>
 
-  <!-- Action Menu List -->
-  <view class="section-header"><text class="h3">快捷操作</text></view>
-  <view class="action-list">
-    <view class="action-item fade-in-item" bind:tap="onDeviceTap">
-      <view class="action-icon-wrap"><text class="action-icon-text">⚙</text></view>
-      <view class="action-info">
-        <text class="action-title">{{deviceConnected ? '设备管理' : '连接设备'}}</text>
-        <text class="action-desc">{{deviceConnected ? '查看设备状态与信息' : '绑定穹脊守望者硬件'}}</text>
+    <!-- Action Menu List -->
+    <view class="section-header"><text class="h3">快捷操作</text></view>
+    <view class="action-list">
+      <view class="action-item" bind:tap="onDeviceTap">
+        <view class="action-icon-wrap"><icon name="settings" size="{{24}}" /></view>
+        <view class="action-info">
+          <text class="action-title">{{deviceConnected ? '设备管理' : '连接设备'}}</text>
+          <text class="action-desc">{{deviceConnected ? '查看设备状态与信息' : '绑定穹脊守望者硬件'}}</text>
+        </view>
+        <text class="menu-arrow">›</text>
       </view>
-      <text class="menu-arrow">›</text>
-    </view>
-    <view class="action-item fade-in-item" bind:tap="navigateTo" data-url="/pages/team/team">
-      <view class="action-icon-wrap"><text class="action-icon-text">◉</text></view>
-      <view class="action-info">
-        <text class="action-title">团队定位</text>
-        <text class="action-desc">查看队友位置与状态</text>
+      <view class="action-item" bind:tap="navigateTo" data-url="/pages/team/team">
+        <view class="action-icon-wrap"><icon name="location" size="{{24}}" /></view>
+        <view class="action-info">
+          <text class="action-title">团队定位</text>
+          <text class="action-desc">查看队友位置与状态</text>
+        </view>
+        <text class="menu-arrow">›</text>
       </view>
-      <text class="menu-arrow">›</text>
-    </view>
-    <view class="action-item fade-in-item" bind:tap="navigateTo" data-url="/pages/alerts/alerts">
-      <view class="action-icon-wrap" style="color: #E53935;"><text class="action-icon-text" style="color: #E53935;">⚡</text></view>
-      <view class="action-info">
-        <text class="action-title">险情预警</text>
-        <text class="action-desc">查看和处理预警信息</text>
+      <!-- 展开后才显示 -->
+      <view class="action-item" wx:if="{{showActions}}" bind:tap="navigateTo" data-url="/pages/friends/friends">
+        <view class="action-icon-wrap"><icon name="user" size="{{24}}" /></view>
+        <view class="action-info">
+          <text class="action-title">好友</text>
+          <text class="action-desc">好友列表与聊天</text>
+        </view>
+        <text class="menu-arrow">›</text>
       </view>
-      <text class="menu-arrow">›</text>
-    </view>
-    <view class="action-item fade-in-item" bind:tap="navigateTo" data-url="/pages/profile/profile">
-      <view class="action-icon-wrap"><text class="action-icon-text">◌</text></view>
-      <view class="action-info">
-        <text class="action-title">个人中心</text>
-        <text class="action-desc">管理设备、数据与设置</text>
+      <view class="action-item" wx:if="{{showActions}}" bind:tap="navigateTo" data-url="/pages/alerts/alerts">
+        <view class="action-icon-wrap"><icon name="warning" size="{{24}}" /></view>
+        <view class="action-info">
+          <text class="action-title">险情预警</text>
+          <text class="action-desc">查看和处理预警信息</text>
+        </view>
+        <text class="menu-arrow">›</text>
       </view>
-      <text class="menu-arrow">›</text>
+      <view class="action-item" wx:if="{{showActions}}" bind:tap="navigateTo" data-url="/pages/notifications/notifications">
+        <view class="action-icon-wrap"><icon name="bell" size="{{24}}" /></view>
+        <view class="action-info">
+          <text class="action-title">通知中心</text>
+          <text class="action-desc">查看消息通知</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="action-item" wx:if="{{showActions}}" bind:tap="navigateTo" data-url="/pages/profile/profile">
+        <view class="action-icon-wrap"><icon name="user-fill" size="{{24}}" /></view>
+        <view class="action-info">
+          <text class="action-title">个人中心</text>
+          <text class="action-desc">管理设备、数据与设置</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <!-- 展开/收起按钮 -->
+      <view class="action-toggle" bindtap="toggleActions">
+        <text class="toggle-text">{{showActions ? '收起' : '展开更多'}}</text>
+        <text class="toggle-arrow {{showActions ? 'open' : ''}}">›</text>
+      </view>
     </view>
-  </view>
 
-  <!-- Device Status -->
-  <view class="section-header"><text class="h3">设备状态</text></view>
-  <view class="card" wx:if="{{deviceConnected}}">
-    <view class="device-row">
-      <view class="device-indicator">
-        <view class="device-led"></view>
-        <view class="device-texts">
-          <text class="body-text" style="font-weight:500;">连接正常</text>
-          <text class="caption">{{deviceName}}</text>
+    <!-- Device Status -->
+    <view class="section-header"><text class="h3">设备状态</text></view>
+    <view class="card" wx:if="{{deviceConnected}}">
+      <view class="device-row">
+        <view class="device-indicator">
+          <view class="device-led"></view>
+          <view class="device-texts">
+            <text class="body-text" style="font-weight:500;">连接正常</text>
+            <text class="caption">{{deviceName}}</text>
+          </view>
+        </view>
+        <view class="device-battery">
+          <text class="battery-pct">{{battery}}%</text>
+          <text class="caption">电量</text>
         </view>
       </view>
-      <view class="device-battery">
-        <text class="battery-pct">85%</text>
-        <text class="caption">电量</text>
+    </view>
+    <view class="card" wx:else bind:tap="onDeviceTap" style="cursor:pointer;">
+      <view class="device-placeholder">
+        <icon name="settings" size="{{36}}" />
+        <text class="placeholder-text">点击连接穹脊守望者设备</text>
       </view>
     </view>
-  </view>
-  <view class="card" wx:else bind:tap="onDeviceTap" style="cursor:pointer;">
-    <view class="device-placeholder">
-      <text class="placeholder-icon">⚙</text>
-      <text class="placeholder-text">点击连接穹脊守望者设备</text>
-    </view>
-  </view>
 
-  <view style="height: 120rpx;"></view>
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+  <track-float></track-float>
   <root-portal>
     <tab-bar current="{{0}}"></tab-bar>
   </root-portal>

@@ -1,46 +1,51 @@
-<view class="page">
-  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
 
-  <view class="page-header-row">
-    <text class="h2">险情预警</text>
-    <view class="icon-btn" bind:tap="clearAll" style="padding: 0 24rpx; width: auto; font-size: 24rpx;">清除</view>
-  </view>
-
-  <view class="filter-bar">
-    <view class="filter-chip {{filterType === f.key ? 'active' : ''}}" wx:for="{{filters}}" wx:key="key"
-      data-type="{{f.key}}" bind:tap="onFilterChange">{{f.label}}</view>
-  </view>
-
-  <view class="alert-list" wx:if="{{alerts.length > 0}}">
-    <view class="alert-item fade-in-item {{a.status === 'active' ? 'active' : ''}}" wx:for="{{alerts}}" wx:key="id"
-      data-id="{{a.id}}" bind:tap="onAlertTap">
-      <view class="alert-icon {{a.status === 'active' ? 'active alert-breathing' : ''}}">{{a._icon}}</view>
-      <view class="alert-body">
-        <view class="alert-top">
-          <text class="alert-title">{{a._typeName}}</text>
-          <text class="alert-time">{{a._timeStr}}</text>
-        </view>
-        <text class="alert-desc">{{a.detail || a.title || '收到险情预警'}}</text>
-        <view class="alert-tags">
-          <text class="tag {{a.severity === 'high' ? 'tag-alert' : a.severity === 'medium' ? 'tag-accent' : 'tag-gray'}}">
-            {{a.severity === 'high' ? '严重' : a.severity === 'medium' ? '中等' : '轻微'}}
-          </text>
-          <text class="tag {{a.status === 'active' ? 'tag-alert' : 'tag-gray'}}">
-            {{a.status === 'active' ? '待处理' : '已解除'}}
-          </text>
-        </view>
+    <view class="page-header-row" style="padding-right: {{capsuleRightRpx}}rpx;">
+      <view style="display:flex;align-items:center;gap:12rpx;">
+        <text class="h2">险情预警</text>
       </view>
-      <view wx:if="{{a.status === 'active'}}" class="alert-action">处理</view>
+      <view class="icon-btn" bind:tap="clearAll" style="padding: 0 24rpx; width: auto; font-size: 24rpx;">清除</view>
     </view>
-  </view>
 
-  <view wx:else class="empty-state">
-    <view class="empty-icon" style="font-size: 36rpx;">✓</view>
-    <text class="empty-text">暂无预警</text>
-    <text class="caption" style="margin-top: 8rpx;">安全状态良好</text>
-  </view>
+    <view class="filter-bar">
+      <view class="filter-chip {{filterType === f.key ? 'active' : ''}}" wx:for="{{filters}}" wx:key="key"
+        data-type="{{f.key}}" bind:tap="onFilterChange">{{f.label}}</view>
+    </view>
 
-  <view style="height: 80rpx;"></view>
+    <view class="alert-list" wx:if="{{alerts.length > 0}}">
+      <view class="alert-item fade-in-item {{a.status === 'active' ? 'active' : ''}}" wx:for="{{alerts}}" wx:key="id"
+        data-id="{{a.id}}" bind:tap="onAlertTap">
+        <view class="alert-icon {{a.status === 'active' ? 'active alert-breathing' : ''}}"><icon name="{{a._icon}}" size="{{24}}" /></view>
+        <view class="alert-body">
+          <view class="alert-top">
+            <text class="alert-title">{{a._typeName}}</text>
+            <text class="alert-time">{{a._timeStr}}</text>
+          </view>
+          <text class="alert-desc">{{a.detail || a.title || '收到险情预警'}}</text>
+          <view class="alert-tags">
+            <text class="tag {{a.severity === 'high' ? 'tag-alert' : a.severity === 'medium' ? 'tag-accent' : 'tag-gray'}}">
+              {{a.severity === 'high' ? '严重' : a.severity === 'medium' ? '中等' : '轻微'}}
+            </text>
+            <text class="tag {{a.status === 'active' ? 'tag-alert' : 'tag-gray'}}">
+              {{a.status === 'active' ? '待处理' : '已解除'}}
+            </text>
+          </view>
+        </view>
+        <view wx:if="{{a.status === 'active'}}" class="alert-action">处理</view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <view class="empty-icon"><icon name="check" size="{{48}}" /></view>
+      <text class="empty-text">暂无预警</text>
+      <text class="caption" style="margin-top: 8rpx;">安全状态良好</text>
+    </view>
+
+    <view style="height: 80rpx;"></view>
+  </scroll-view>
+  <track-float></track-float>
   <root-portal>
     <tab-bar current="{{2}}"></tab-bar>
   </root-portal>

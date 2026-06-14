@@ -1,4 +1,4 @@
-<view class="tab-bar" style="padding-bottom: {{bottomSafe}}px;">
+<view class="tab-bar {{nightMode ? 'night' : ''}}" style="padding-bottom: {{bottomSafe}}px;">
   <view
     class="tab-item {{item.index === current ? 'active' : ''}}"
     wx:for="{{tabs}}"
@@ -7,9 +7,10 @@
     bind:tap="onTabTap"
   >
     <view class="tab-icon-wrap">
-      <text class="tab-icon">{{item.index === current ? iconsActive[item.index] : item.icon}}</text>
+      <icon name="{{item.index === current ? item.iconActive : item.icon}}" size="{{24}}" />
     </view>
     <text class="tab-label">{{item.text}}</text>
     <view wx:if="{{item.index === 2 && activeAlert}}" class="tab-alert-dot"></view>
+    <view wx:if="{{item.index === 3 && unreadCount > 0}}" class="tab-badge">{{unreadCount > 99 ? '99+' : unreadCount}}</view>
   </view>
 </view>

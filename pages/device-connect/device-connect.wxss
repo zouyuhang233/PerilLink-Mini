@@ -12,16 +12,181 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 36rpx;
-  color: #1A3A5C;
   margin-bottom: 16rpx;
 }
 
-.scan-ring {
-  margin-bottom: 16rpx;
-}
-
+.scan-icon-text { font-size: 40rpx; }
+.scan-ring { margin-bottom: 16rpx; }
 .scan-title { font-size: 28rpx; font-weight: 600; color: #1A1A2E; }
+
+/* ===== 云平台卡片 ===== */
+.cloud-card { margin: 0 32rpx 16rpx; }
+
+.cloud-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.cloud-icon-wrap {
+  width: 64rpx; height: 64rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cloud-icon-wrap.offline {
+  background: linear-gradient(135deg, #999, #666);
+}
+
+.cloud-icon { font-size: 32rpx; color: #fff; }
+
+.cloud-title-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.cloud-title { font-size: 28rpx; font-weight: 700; color: #1A1A2E; }
+.cloud-status { font-size: 22rpx; color: #8E8E9E; }
+.cloud-status.connected { color: #34A853; font-weight: 600; }
+.cloud-status.offline { color: #E53935; font-weight: 600; }
+
+.config-section { margin-bottom: 20rpx; }
+
+.config-section-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #8E8E9E;
+  margin-bottom: 12rpx;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.cloud-config {
+  background: #F8F9FA;
+  border-radius: 10rpx;
+  padding: 8rpx 20rpx;
+}
+
+.config-input-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.config-input-row:last-child { border-bottom: none; }
+
+.config-label {
+  font-size: 22rpx;
+  color: #8E8E9E;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.config-input {
+  flex: 1;
+  font-size: 24rpx;
+  color: #1A3A5C;
+  font-weight: 500;
+  text-align: right;
+}
+
+.cloud-data { padding-top: 8rpx; }
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.data-item {
+  background: #F8F9FA;
+  border-radius: 10rpx;
+  padding: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.data-item-offline {
+  opacity: 0.5;
+}
+
+.data-label { font-size: 20rpx; color: #8E8E9E; }
+.data-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1A3A5C;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== AT 日志 ===== */
+.at-log-section { margin-bottom: 16rpx; }
+
+.at-log-scroll {
+  background: #1A1A2E;
+  border-radius: 10rpx;
+  padding: 12rpx 16rpx;
+  height: 240rpx;
+}
+
+.at-log-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  padding: 4rpx 0;
+}
+
+.at-log-dir {
+  font-size: 18rpx;
+  font-weight: 700;
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+
+.at-log-dir.tx {
+  background: #1E3A5F;
+  color: #60A5FA;
+}
+
+.at-log-dir.rx {
+  background: #1A3A2A;
+  color: #66BB6A;
+}
+
+.at-log-cmd {
+  font-size: 18rpx;
+  color: #E0E0E0;
+  font-family: monospace;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.data-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.data-time { font-size: 20rpx; color: #B0B0C0; }
+
+.refresh-btn {
+  padding: 6rpx 16rpx;
+  background: #F5F5F5;
+  border-radius: 6rpx;
+}
+
+.refresh-text { font-size: 20rpx; color: #1A3A5C; font-weight: 500; }
 
 /* ===== Device List ===== */
 .device-scan-list {
@@ -44,7 +209,6 @@
 }
 
 .scan-device:active { background: #FAFAFA; }
-
 .scan-device-left { display: flex; align-items: center; gap: 16rpx; }
 
 .scan-device-icon {
@@ -54,14 +218,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26rpx;
-  color: #8E8E9E;
 }
 
+.device-icon-text { font-size: 28rpx; }
 .scan-device-texts { display: flex; flex-direction: column; gap: 4rpx; }
 .scan-device-name { font-size: 26rpx; font-weight: 600; color: #1A1A2E; }
 .scan-device-id { font-size: 20rpx; color: #B0B0C0; }
-
 .scan-device-right { display: flex; align-items: center; gap: 16rpx; }
 
 .signal-bars { display: flex; align-items: flex-end; gap: 3rpx; height: 24rpx; }
@@ -80,3 +242,28 @@
   border: 1rpx solid #1A3A5C;
   border-radius: 8rpx;
 }
+
+.empty-icon-text { font-size: 48rpx; }
+
+/* ===== Night Mode ===== */
+.page-wrap.night .scan-icon { background: #333355; }
+.page-wrap.night .scan-title { color: #E8E8F0; }
+.page-wrap.night .scan-device { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .scan-device:active { background: #2A2A4A; }
+.page-wrap.night .scan-device-icon { background: #333355; }
+.page-wrap.night .scan-device-name { color: #E8E8F0; }
+.page-wrap.night .scan-device-id { color: #6868A0; }
+.page-wrap.night .bar { background: #3A3A5A; }
+.page-wrap.night .bar.on { background: #66BB6A; }
+.page-wrap.night .scan-connect { color: #7EAADC; border-color: #7EAADC; }
+.page-wrap.night .cloud-card { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .cloud-title { color: #E8E8F0; }
+.page-wrap.night .cloud-config { background: #1E2A4A; }
+.page-wrap.night .config-input-row { border-bottom-color: #3A3A5A; }
+.page-wrap.night .config-input { color: #7EAADC; }
+.page-wrap.night .data-item { background: #1E2A4A; }
+.page-wrap.night .data-value { color: #7EAADC; }
+.page-wrap.night .refresh-btn { background: #333355; }
+.page-wrap.night .refresh-text { color: #7EAADC; }
+.page-wrap.night .at-log-scroll { background: #0D1117; }
+.page-wrap.night .at-log-cmd { color: #C9D1D9; }

@@ -1,0 +1,166 @@
+.page-wrap {
+  min-height: 100vh;
+  background: #F5F5F8;
+}
+
+.page-scroll {
+  min-height: 100vh;
+}
+
+.status-bar {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx 12rpx;
+}
+
+.h2 {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.mark-all {
+  font-size: 26rpx;
+  color: #1A3A5C;
+}
+
+.card {
+  background: #fff;
+  margin: 12rpx 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.noti-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  gap: 16rpx;
+}
+
+.noti-row:last-child {
+  border-bottom: none;
+}
+
+.noti-icon {
+  font-size: 36rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.noti-info {
+  flex: 1;
+}
+
+.noti-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.noti-content {
+  display: block;
+  font-size: 24rpx;
+  color: #8E8E9E;
+  margin-top: 6rpx;
+  line-height: 1.4;
+}
+
+.noti-time {
+  display: block;
+  font-size: 22rpx;
+  color: #B0B0C0;
+  margin-top: 8rpx;
+}
+
+.noti-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #E53935;
+  flex-shrink: 0;
+  margin-top: 8rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #B0B0C0;
+}
+
+.noti-actions {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 28rpx 20rpx;
+}
+
+.noti-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.noti-btn:active { opacity: 0.8; }
+
+.noti-btn-accept {
+  background: #1A3A5C;
+  color: #FFFFFF;
+}
+
+.noti-btn-reject {
+  background: #F5F5F5;
+  color: #8E8E9E;
+}
+
+/* Night mode */
+.page-wrap.night {
+  background: #0D1117;
+}
+
+.page-wrap.night .card {
+  background: #161B22;
+}
+
+.page-wrap.night .h2 {
+  color: #E6EDF3;
+}
+
+.page-wrap.night .mark-all {
+  color: #58A6FF;
+}
+
+.page-wrap.night .noti-row {
+  border-bottom-color: #21262D;
+}
+
+.page-wrap.night .noti-title {
+  color: #E6EDF3;
+}
+
+.page-wrap.night .noti-content {
+  color: #8B949E;
+}
+
+.page-wrap.night .noti-btn-accept {
+  background: #7EAADC;
+  color: #1A1A2E;
+}
+
+.page-wrap.night .noti-btn-reject {
+  background: #333355;
+  color: #6868A0;
+}

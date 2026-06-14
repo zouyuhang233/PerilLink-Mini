@@ -1,22 +1,38 @@
-<view class="page-login">
+<view class="page-login {{nightMode ? 'night' : ''}}">
   <view class="login-brand">
     <view class="brand-icon-wrap">
-      <text class="brand-icon">⛰</text>
+      <icon name="mountain" size="{{48}}" />
     </view>
     <text class="brand-title">穹脊守望者</text>
     <text class="brand-subtitle">智能登山背包 · 安全随行</text>
   </view>
 
-  <view class="login-btn-area">
-    <button
-      class="btn-login"
-      open-type="getUserInfo"
-      bindgetuserinfo="onGetUserInfo"
-      loading="{{loading}}"
-      disabled="{{loading}}"
-    >
-      <text>微信一键登录</text>
-    </button>
-    <text class="login-hint">授权获取微信昵称和头像</text>
+  <view class="login-form">
+    <view class="form-title">{{isRegister ? '创建账号' : '账号登录'}}</view>
+
+    <view class="input-section">
+      <input class="nickname-input" placeholder="账号（3-20位）" value="{{username}}" bindinput="onUsernameInput" maxlength="20" />
+    </view>
+
+    <view class="input-section">
+      <input class="nickname-input" type="password" placeholder="密码（至少6位）" value="{{password}}" bindinput="onPasswordInput" maxlength="20" />
+    </view>
+
+    <view class="input-section" wx:if="{{isRegister}}">
+      <input class="nickname-input" type="password" placeholder="确认密码" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" maxlength="20" />
+    </view>
+
+    <view class="input-section" wx:if="{{isRegister}}">
+      <input class="nickname-input" placeholder="昵称（选填）" value="{{nickName}}" bindinput="onNickNameInput" maxlength="12" />
+    </view>
+
+    <view class="login-btn-area">
+      <button class="btn-login" bindtap="onSubmit" loading="{{loading}}" disabled="{{loading}}">
+        {{isRegister ? '注 册' : '登 录'}}
+      </button>
+      <view class="switch-mode" bindtap="toggleMode">
+        <text>{{isRegister ? '已有账号？去登录' : '没有账号？去注册'}}</text>
+      </view>
+    </view>
   </view>
 </view>

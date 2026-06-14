@@ -1,0 +1,33 @@
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
+    <view class="section-header" style="padding-top: 0; padding-right: {{capsuleRightRpx}}rpx;">
+      <view style="display:flex;align-items:center;gap:12rpx;">
+        <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+        <text class="h2">版本更新</text>
+      </view>
+    </view>
+
+    <view class="version-list">
+      <view class="version-card card {{item.current ? 'current' : ''}}" wx:for="{{versions}}" wx:key="version">
+        <view class="version-header">
+          <view class="version-title-row">
+            <text class="version-tag">{{item.version}}</text>
+            <text wx:if="{{item.current}}" class="badge badge-success">当前版本</text>
+          </view>
+          <text class="version-date">{{item.date}}</text>
+        </view>
+        <view class="version-changes">
+          <view class="change-item" wx:for="{{item.changes}}" wx:for-item="change" wx:key="text">
+            <text class="change-tag tag {{change.type === 'new' ? 'tag-primary' : change.type === 'fix' ? 'tag-accent' : 'tag-gray'}}">
+              {{change.type === 'new' ? '新增' : change.type === 'fix' ? '修复' : '优化'}}
+            </text>
+            <text class="change-text">{{change.text}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+</view>

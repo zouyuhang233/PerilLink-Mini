@@ -102,3 +102,17 @@
   margin-left: 12rpx;
   flex-shrink: 0;
 }
+
+/* ===== Night Mode ===== */
+.page-wrap.night .icon-btn { background: #333355; color: #9898B0; }
+.page-wrap.night .icon-btn:active { background: #3A3A5A; }
+.page-wrap.night .filter-chip { background: #333355; color: #9898B0; }
+.page-wrap.night .filter-chip.active { background: #1E2A4A; color: #7EAADC; }
+.page-wrap.night .alert-item { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .alert-item.active { background: #2A2035; border-color: #5A2030; }
+.page-wrap.night .alert-item:active { background: #2A2A4A; }
+.page-wrap.night .alert-icon { background: #333355; color: #9898B0; }
+.page-wrap.night .alert-icon.active { background: #3A2030; color: #FF6B6B; }
+.page-wrap.night .alert-title { color: #E8E8F0; }
+.page-wrap.night .alert-desc { color: #9898B0; }
+.page-wrap.night .alert-action { color: #7EAADC; border-color: #7EAADC; }

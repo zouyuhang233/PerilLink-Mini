@@ -1,0 +1,108 @@
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
+
+    <view class="header" style="padding-right: {{capsuleRightRpx}}rpx;">
+      <view style="display:flex;align-items:center;gap:12rpx;">
+        <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+        <text class="h2">好友</text>
+      </view>
+      <view class="add-btn" bindtap="showSearchPanel">+ 添加</view>
+    </view>
+
+    <!-- Tabs -->
+    <view class="tabs">
+      <view class="tab {{activeTab === 'list' ? 'active' : ''}}" bindtap="switchTab" data-tab="list">
+        好友列表
+        <view class="tab-badge" wx:if="{{friends.length > 0}}">{{friends.length}}</view>
+      </view>
+      <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+        新申请
+        <view class="tab-badge red" wx:if="{{pendingFriends.length > 0}}">{{pendingFriends.length}}</view>
+      </view>
+    </view>
+
+    <!-- Friend List -->
+    <view wx:if="{{activeTab === 'list'}}">
+      <view class="card" wx:for="{{friends}}" wx:key="id" bindtap="goToChat" data-id="{{item.id}}" data-name="{{item._name}}">
+        <view class="friend-row">
+          <view class="avatar-wrap">
+            <image class="friend-avatar-img" src="{{item.avatar_url}}" mode="aspectFill" wx:if="{{item.avatar_url}}"></image>
+            <view class="friend-avatar" wx:else>{{item._letter}}</view>
+            <view class="online-dot {{item.is_online ? 'on' : 'off'}}"></view>
+          </view>
+          <view class="friend-info">
+            <view class="friend-name-row">
+              <text class="friend-name">{{item._name}}</text>
+              <text class="device-tag {{item.device_status === 'none' ? 'tag-none' : item.device_status === 'offline' ? 'tag-offline' : 'tag-online'}}">
+                {{item.device_status === 'none' ? '无设备' : item.device_status === 'offline' ? '设备离线' : item.device_status === 'wifi' ? 'WiFi' : '蓝牙'}}
+              </text>
+            </view>
+            <text class="friend-id">账号: {{item.username}}</text>
+          </view>
+          <view class="friend-actions" catchtap="">
+            <view class="action-btn" wx:if="{{isLeader}}" catchtap="inviteToTeam" data-id="{{item.id}}">邀请入队</view>
+            <view class="action-btn danger" catchtap="deleteFriend" data-id="{{item.id}}">删除</view>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{friends.length === 0}}">
+        <text class="empty-text">暂无好友，点击右上角添加</text>
+      </view>
+    </view>
+
+    <!-- Pending List -->
+    <view wx:if="{{activeTab === 'pending'}}">
+      <view class="card" wx:for="{{pendingFriends}}" wx:key="id">
+        <view class="friend-row">
+          <view class="avatar-wrap">
+            <image class="friend-avatar-img" src="{{item.avatar_url}}" mode="aspectFill" wx:if="{{item.avatar_url}}"></image>
+            <view class="friend-avatar" wx:else>{{item._letter}}</view>
+          </view>
+          <view class="friend-info">
+            <text class="friend-name">{{item._name}}</text>
+            <text class="friend-id">请求添加你为好友</text>
+          </view>
+          <view class="friend-actions" catchtap="">
+            <view class="action-btn primary" catchtap="handleFriend" data-id="{{item.user_id}}" data-action="accept">同意</view>
+            <view class="action-btn" catchtap="handleFriend" data-id="{{item.user_id}}" data-action="reject">拒绝</view>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{pendingFriends.length === 0}}">
+        <text class="empty-text">暂无新申请</text>
+      </view>
+    </view>
+
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+
+  <!-- Search Panel -->
+  <view class="search-mask" wx:if="{{showSearch}}" bindtap="hideSearchPanel"></view>
+  <view class="search-panel {{showSearch ? 'show' : ''}}" catchtap="">
+    <view class="search-header">
+      <text class="h3">搜索用户</text>
+      <text class="close-btn" bindtap="hideSearchPanel">关闭</text>
+    </view>
+    <view class="search-bar">
+      <input class="search-input" placeholder="输入用户名搜索" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="doSearch" />
+      <view class="search-btn" bindtap="doSearch">搜索</view>
+    </view>
+    <view class="search-results">
+      <view class="friend-row" wx:for="{{searchResults}}" wx:key="id">
+        <view class="avatar-wrap">
+          <image class="friend-avatar-img" src="{{item.avatar_url}}" mode="aspectFill" wx:if="{{item.avatar_url}}"></image>
+          <view class="friend-avatar" wx:else>{{item._letter}}</view>
+        </view>
+        <view class="friend-info">
+          <text class="friend-name">{{item._name}}</text>
+          <text class="friend-id">账号: {{item.username}}</text>
+        </view>
+        <view class="action-btn primary" bindtap="addFriend" data-id="{{item.id}}">添加</view>
+      </view>
+      <view class="empty" wx:if="{{searchResults.length === 0 && searchKeyword}}">
+        <text class="empty-text">未找到该用户</text>
+      </view>
+    </view>
+  </view>
+</view>

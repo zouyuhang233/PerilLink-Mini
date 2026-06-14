@@ -20,6 +20,36 @@
 .user-greeting { font-size: 30rpx; font-weight: 600; color: #1A1A2E; }
 .user-device-status { font-size: 22rpx; color: #B0B0C0; }
 
+/* ===== Environment Section Header ===== */
+.env-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx 12rpx;
+}
+
+.env-section-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #8E8E9E;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.env-source {
+  font-size: 18rpx;
+  color: #34A853;
+  background: #E8F5E9;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-weight: 600;
+}
+
+.env-source.offline {
+  color: #E53935;
+  background: #FFF0F0;
+}
+
 /* ===== Environmental Data Grid ===== */
 .env-grid {
   display: grid;
@@ -61,6 +91,10 @@
 .env-value.env-warn {
   color: #E53935;
   animation: alertPulse 2.8s ease-in-out infinite;
+}
+
+.env-value.env-dim {
+  color: #B0B0C0;
 }
 
 .env-label {
@@ -125,6 +159,31 @@
 .action-title { font-size: 28rpx; font-weight: 600; color: #1A1A2E; }
 .action-desc { font-size: 22rpx; color: #B0B0C0; }
 
+/* Toggle button */
+.action-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  gap: 8rpx;
+  border-top: 1rpx solid #F0F0F0;
+  cursor: pointer;
+}
+.action-toggle:active { background: #FAFAFA; }
+.toggle-text {
+  font-size: 24rpx;
+  color: #8E8E9E;
+}
+.toggle-arrow {
+  font-size: 24rpx;
+  color: #8E8E9E;
+  transition: transform 0.3s;
+  transform: rotate(90deg);
+}
+.toggle-arrow.open {
+  transform: rotate(-90deg);
+}
+
 /* ===== Device Status ===== */
 .device-row { display: flex; align-items: center; justify-content: space-between; }
 .device-indicator { display: flex; align-items: center; gap: 16rpx; }
@@ -143,3 +202,32 @@
 .device-placeholder { display: flex; align-items: center; gap: 16rpx; justify-content: center; padding: 8rpx 0; }
 .placeholder-icon { font-size: 32rpx; color: #B0B0C0; }
 .placeholder-text { font-size: 26rpx; color: #B0B0C0; }
+
+/* ===== Night Mode ===== */
+.page-wrap.night .env-section-title { color: #6868A0; }
+.page-wrap.night .env-source { background: #1B3A2A; color: #66BB6A; }
+.page-wrap.night .env-source.offline { background: #3A2030; color: #FF6B6B; }
+.page-wrap.night .env-item { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .env-icon-wrap { background: #333355; }
+.page-wrap.night .env-value { color: #7EAADC; }
+.page-wrap.night .env-label { color: #6868A0; }
+.page-wrap.night .stats-row { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .stat-num { color: #7EAADC; }
+.page-wrap.night .stat-lbl { color: #9898B0; }
+.page-wrap.night .stat-divider { background: #3A3A5A; }
+.page-wrap.night .action-list { background: #252540; border-color: #3A3A5A; }
+.page-wrap.night .action-item { border-bottom-color: #3A3A5A; }
+.page-wrap.night .action-item:active { background: #2A2A4A; }
+.page-wrap.night .action-icon-wrap { background: #333355; }
+.page-wrap.night .action-icon-text { color: #7EAADC; }
+.page-wrap.night .action-title { color: #E8E8F0; }
+.page-wrap.night .action-desc { color: #9898B0; }
+.page-wrap.night .menu-arrow { color: #6868A0; }
+.page-wrap.night .action-toggle { border-top-color: #3A3A5A; }
+.page-wrap.night .action-toggle:active { background: #2A2A4A; }
+.page-wrap.night .toggle-text { color: #6868A0; }
+.page-wrap.night .toggle-arrow { color: #6868A0; }
+.page-wrap.night .user-greeting { color: #E8E8F0; }
+.page-wrap.night .user-device-status { color: #6868A0; }
+.page-wrap.night .user-avatar-fallback { background: #333355; color: #7EAADC; }
+.page-wrap.night .battery-pct { color: #66BB6A; }

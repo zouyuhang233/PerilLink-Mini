@@ -1,3 +1,40 @@
+.page-wrap {
+  min-height: 100vh;
+  background: #F5F5F8;
+}
+
+.page-scroll {
+  min-height: 100vh;
+}
+
+.status-bar {
+  width: 100%;
+}
+
+.section-header {
+  padding: 24rpx 32rpx 12rpx;
+}
+
+.h2 {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+.h3 {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A2E;
+}
+
+.card {
+  background: #fff;
+  margin: 16rpx 24rpx;
+  border-radius: 16rpx;
+  padding: 28rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
 .team-header-row {
   display: flex;
   align-items: center;
@@ -5,41 +42,222 @@
   margin-bottom: 20rpx;
 }
 
+.badge {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.badge-primary {
+  background: #1A3A5C;
+  color: #fff;
+}
+
+.badge-accent {
+  background: #FF6B35;
+  color: #fff;
+}
+
 .team-code-box {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  background: #F8F8F8;
-  border-radius: 10rpx;
-  padding: 16rpx 20rpx;
+  background: #F5F5F8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
   margin-bottom: 20rpx;
 }
 
-.team-code-lbl { font-size: 24rpx; color: #8E8E9E; }
-.team-code-val { font-size: 28rpx; font-weight: 700; color: #1A3A5C; letter-spacing: 4rpx; }
+.team-code-lbl {
+  display: block;
+  font-size: 22rpx;
+  color: #8E8E9E;
+  margin-bottom: 8rpx;
+}
+
+.team-code-val {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A3A5C;
+  letter-spacing: 12rpx;
+}
+
+.copy-hint {
+  display: block;
+  font-size: 20rpx;
+  color: #B0B0C0;
+  margin-top: 8rpx;
+}
+
+.team-actions {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #1A3A5C;
+  color: #fff;
+  border: none;
+  text-align: center;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #1A3A5C;
+  border: 1rpx solid #1A3A5C;
+}
+
+.btn-danger {
+  background: transparent;
+  color: #E53935;
+  border: 1rpx solid #E53935;
+}
+
+.btn-small {
+  padding: 12rpx 28rpx;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+}
+
+.btn-tiny {
+  padding: 8rpx 20rpx;
+  font-size: 22rpx;
+  border-radius: 6rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  background: #F5F5F8;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  color: #B0B0C0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #8E8E9E;
+  margin-top: 12rpx;
+}
+
+.caption {
+  font-size: 22rpx;
+  color: #B0B0C0;
+}
 
 .member-row {
   display: flex;
   align-items: center;
-  border-bottom: 1rpx solid #F5F5F5;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #F0F0F0;
 }
 
-.member-row:last-child { border-bottom: none; }
+.member-row:last-child {
+  border-bottom: none;
+}
 
-.member-row .member-avatar {
-  width: 56rpx; height: 56rpx;
+.member-avatar {
+  width: 72rpx;
+  height: 72rpx;
   border-radius: 50%;
-  background: #EAF0F6;
+  background: #E8EDF2;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22rpx;
-  font-weight: 600;
+  font-size: 28rpx;
   color: #1A3A5C;
-  margin-right: 16rpx;
+  margin-right: 20rpx;
   flex-shrink: 0;
 }
 
-.member-row .member-info { display: flex; flex-direction: column; gap: 2rpx; }
-.member-row .member-name { font-size: 26rpx; font-weight: 600; color: #1A1A2E; }
-.member-row .member-role-tag { font-size: 20rpx; color: #B0B0C0; }
+.member-avatar-img {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  display: block;
+  font-size: 28rpx;
+  color: #1A1A2E;
+}
+
+.member-role-tag {
+  display: inline-block;
+  font-size: 20rpx;
+  color: #FF6B35;
+  margin-top: 4rpx;
+}
+
+.app-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+/* Night mode */
+.page-wrap.night {
+  background: #0D1117;
+}
+
+.page-wrap.night .card {
+  background: #161B22;
+}
+
+.page-wrap.night .h2,
+.page-wrap.night .h3 {
+  color: #E6EDF3;
+}
+
+.page-wrap.night .team-code-box {
+  background: #21262D;
+}
+
+.page-wrap.night .team-code-val {
+  color: #58A6FF;
+}
+
+.page-wrap.night .member-row {
+  border-bottom-color: #21262D;
+}
+
+.page-wrap.night .member-avatar {
+  background: #21262D;
+  color: #58A6FF;
+}
+
+.page-wrap.night .member-name {
+  color: #E6EDF3;
+}
+
+.page-wrap.night .form-input {
+  background: #21262D;
+  color: #E6EDF3;
+}
+
+.page-wrap.night .btn-outline {
+  color: #58A6FF;
+  border-color: #58A6FF;
+}
+
+.page-wrap.night .btn-danger {
+  color: #F85149;
+  border-color: #F85149;
+}

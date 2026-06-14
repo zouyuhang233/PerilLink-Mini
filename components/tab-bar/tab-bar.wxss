@@ -31,18 +31,13 @@
 .tab-icon-wrap {
   position: relative;
   margin-bottom: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.tab-icon {
-  font-size: 38rpx;
-  line-height: 1;
-  color: #B0B0C0;
-  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  display: inline-block;
-}
-
-.tab-item.active .tab-icon {
-  color: #1A3A5C;
+.tab-item.active .tab-icon-wrap {
   transform: scale(1.12);
 }
 
@@ -73,4 +68,40 @@
 @keyframes alertPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
+}
+
+.tab-badge {
+  position: absolute;
+  top: 2rpx;
+  right: 50%;
+  margin-right: -42rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 32rpx;
+  background: #E53935;
+  color: #FFFFFF;
+  font-size: 18rpx;
+  font-weight: 700;
+  text-align: center;
+  animation: alertPulse 2.8s ease-in-out infinite;
+}
+
+/* ===== Night Mode ===== */
+.tab-bar.night {
+  background: #1A1A2E;
+  border-top-color: #333355;
+}
+
+.tab-bar.night .tab-label {
+  color: #6868A0;
+}
+
+.tab-bar.night .tab-item.active .tab-label {
+  color: #7EAADC;
+}
+
+.tab-bar.night .tab-item:active {
+  background: #252540;
 }

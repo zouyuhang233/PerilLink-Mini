@@ -1,26 +1,33 @@
-<view class="page">
-  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
-  <view class="section-header" style="padding-top: 0;">
-    <text class="h2">轨迹记录</text>
-  </view>
-
-  <view wx:if="{{tracks.length > 0}}" class="track-list">
-    <view class="track-card fade-in-item" wx:for="{{tracks}}" wx:key="id">
-      <view class="track-info">
-        <text class="track-name">{{item.name || '未命名轨迹'}}</text>
-        <view class="track-meta-row">
-          <text class="track-dur">{{item._dur}}</text>
-          <text class="track-date">{{item._date}}</text>
-        </view>
-        <text class="track-pts">{{item.points ? item.points.length : 0}} 个记录点</text>
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
+    <view class="section-header" style="padding-top: 0; padding-right: {{capsuleRightRpx}}rpx;">
+      <view style="display:flex;align-items:center;gap:12rpx;">
+        <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+        <text class="h2">轨迹记录</text>
       </view>
-      <view class="track-del" bind:tap="deleteTrack" data-id="{{item.id}}">删除</view>
     </view>
-  </view>
 
-  <view wx:else class="empty-state">
-    <view class="empty-icon">◉</view>
-    <text class="empty-text">暂无轨迹记录</text>
-    <text class="caption" style="margin-top: 8rpx;">在团队页面开启轨迹记录后，轨迹将显示在此处</text>
-  </view>
+    <view wx:if="{{tracks.length > 0}}" class="track-list">
+      <view class="track-card fade-in-item" wx:for="{{tracks}}" wx:key="id">
+        <view class="track-info" bindtap="viewTrack" data-trackid="{{item.track_id}}">
+          <text class="track-name">{{item.name || '未命名轨迹'}}</text>
+          <view class="track-meta-row">
+            <text class="track-dur">{{item._dur}}</text>
+            <text class="track-date">{{item._date}}</text>
+          </view>
+          <text class="track-pts">{{item.point_count || 0}} 个记录点 · {{item._distance}}</text>
+        </view>
+        <view class="track-del" bindtap="deleteTrack" data-trackid="{{item.track_id}}">删除</view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <view class="empty-icon"><icon name="record" size="{{48}}" /></view>
+      <text class="empty-text">暂无轨迹记录</text>
+      <text class="caption" style="margin-top: 8rpx;">在团队页面开启轨迹记录后，轨迹将显示在此处</text>
+    </view>
+
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
 </view>

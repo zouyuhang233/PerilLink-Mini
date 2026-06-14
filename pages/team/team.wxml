@@ -1,52 +1,96 @@
-<view class="page">
-  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+<view class="page-wrap {{nightMode ? 'night' : ''}}">
+  <scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="status-bar" style="height: {{navHeight}}px;"></view>
 
-  <!-- Header -->
-  <view class="page-header-row">
-    <text class="h2">团队定位</text>
-    <view class="header-actions">
-      <view class="icon-btn" bind:tap="toggleView">
-        <text>{{viewMode === 'list' ? '☰' : '◉'}}</text>
-      </view>
-      <view class="icon-btn" bind:tap="requestLocation">⟳</view>
-      <view class="track-btn {{tracking ? 'active' : ''}}" bind:tap="toggleTracking">
-        <view class="track-dot"></view>
-        <text>{{tracking ? trackTime : '记录'}}</text>
-      </view>
+    <!-- Header -->
+    <view class="page-header-row" style="padding-right: {{capsuleRightRpx}}rpx;">
+      <text class="h2">团队定位</text>
+      <view style="width: 44rpx;"></view>
     </view>
-  </view>
 
-  <!-- Map View -->
-  <view class="map-card" wx:if="{{viewMode === 'map'}}">
-    <map class="map" latitude="{{members[0] ? (members[0].latitude || 39.9) : 39.9}}"
-      longitude="{{members[0] ? (members[0].longitude || 116.4) : 116.4}}"
-      scale="14" markers="{{members}}" show-location>
-    </map>
-  </view>
-
-  <!-- List View -->
-  <view class="list-card" wx:if="{{viewMode === 'list'}}">
-    <view wx:if="{{hasTeam}}">
-      <view class="member-row fade-in-item" wx:for="{{members}}" wx:key="index" data-index="{{index}}" bind:tap="onMemberTap">
-        <view class="member-avatar">{{item.nickName ? item.nickName[0] : '?'}}</view>
-        <view class="member-info">
-          <text class="member-name">{{item.nickName || '队友'}}</text>
-          <text class="member-meta">{{item.distance || '--'}} · {{item.altitude || '--'}}m</text>
+    <!-- Toolbar -->
+    <view class="toolbar">
+      <view class="toolbar-left">
+        <view class="tool-chip {{viewMode === 'list' ? 'active' : ''}}" bind:tap="toggleView">
+          <icon name="{{viewMode === 'list' ? 'list' : 'map'}}" size="{{18}}" />
+          <text>{{viewMode === 'list' ? '列表' : '地图'}}</text>
         </view>
-        <view class="member-battery {{item.battery && item.battery <= 20 ? 'low' : ''}}">
-          {{item.battery || '--'}}%
+        <view class="tool-chip" bind:tap="requestLocation">
+          <icon name="refresh" size="{{18}}" />
+          <text>定位</text>
+        </view>
+        <view class="tool-chip" bind:tap="goToAddFriend">
+          <icon name="add" size="{{18}}" />
+          <text>好友</text>
         </view>
       </view>
+      <view class="toolbar-right">
+        <view class="tool-chip {{tracking ? 'tracking' : ''}}" bind:tap="toggleTracking">
+          <view class="track-dot" wx:if="{{tracking}}"></view>
+          <icon name="record" size="{{18}}" wx:if="{{!tracking}}" />
+          <text>{{tracking ? trackTime : '记录'}}</text>
+        </view>
+        <view class="sos-chip" bind:tap="onSOS">SOS</view>
+      </view>
     </view>
-    <view wx:else class="empty-state" style="padding: 80rpx 0;">
-      <view class="empty-icon">◉</view>
-      <text class="empty-text">暂无团队成员</text>
-      <text class="caption" style="margin-top: 8rpx;">创建或加入团队后显示队友位置</text>
-      <view class="btn-outline btn-small" style="margin-top: 28rpx;" bind:tap="navigateTo" data-url="/pages/team-manage/team-manage">管理团队</view>
-    </view>
-  </view>
 
-  <view style="height: 80rpx;"></view>
+    <!-- Map View -->
+    <view class="map-card" wx:if="{{viewMode === 'map'}}">
+      <map class="map" latitude="{{userLatitude}}"
+        longitude="{{userLongitude}}"
+        scale="14" markers="{{members}}" show-location>
+      </map>
+    </view>
+
+    <!-- List View -->
+    <view class="list-card" wx:if="{{viewMode === 'list'}}">
+      <view wx:if="{{hasTeam}}">
+        <view class="member-row fade-in-item" wx:for="{{members}}" wx:key="index" data-index="{{index}}" bind:tap="onMemberTap">
+          <view class="avatar-wrap">
+            <image class="member-avatar-img" src="{{item.avatar_url}}" mode="aspectFill" wx:if="{{item.avatar_url}}"></image>
+            <view class="member-avatar" wx:else>{{item.nick_name ? item.nick_name[0] : '?'}}</view>
+            <view class="online-dot {{item.is_online ? 'on' : 'off'}}" wx:if="{{!item.isSelf}}"></view>
+          </view>
+          <view class="member-info">
+            <view class="member-name-row">
+              <text class="member-name">{{item.nick_name || item.username || '队友'}}</text>
+              <text class="self-badge" wx:if="{{item.isSelf}}">自己</text>
+              <text class="device-tag {{item.device_status === 'none' ? 'tag-none' : item.device_status === 'offline' ? 'tag-offline' : 'tag-online'}}" wx:if="{{!item.isSelf}}">
+                {{item.device_status === 'none' ? '无设备' : item.device_status === 'offline' ? '设备离线' : item.device_status === 'wifi' ? 'WiFi' : '蓝牙'}}
+              </text>
+            </view>
+            <text class="member-meta" wx:if="{{!item.isSelf}}">
+              <text wx:if="{{item.distance !== '--'}}">距离 {{item.distance}}</text>
+              <text wx:if="{{item.distance !== '--' && item.altitude}}"> · </text>
+              <text wx:if="{{item.altitude}}">海拔 {{item.altitude}}m</text>
+              <text wx:if="{{item.distance === '--' && !item.altitude}}">暂无位置数据</text>
+            </text>
+            <text class="member-meta" wx:else>
+              <text wx:if="{{item.altitude}}">海拔 {{item.altitude}}m</text>
+              <text wx:else>当前设备</text>
+            </text>
+            <text class="member-address" wx:if="{{memberAddresses[item.id]}}">{{memberAddresses[item.id]}}</text>
+          </view>
+          <view class="member-battery {{item.battery && item.battery <= 20 ? 'low' : ''}}" wx:if="{{!item.isSelf && item.battery}}">
+            {{item.battery}}%
+          </view>
+          <view class="member-role" wx:if="{{item.role === 'leader'}}">队长</view>
+        </view>
+      </view>
+      <view wx:else class="empty-state" style="padding: 80rpx 0;">
+        <view class="empty-icon"><icon name="team" size="{{48}}" /></view>
+        <text class="empty-text">暂无团队成员</text>
+        <text class="caption" style="margin-top: 8rpx;">创建或加入团队后显示队友位置</text>
+        <view class="btn-outline btn-small" style="margin-top: 28rpx;" bind:tap="navigateTo" data-url="/pages/team-manage/team-manage">管理团队</view>
+      </view>
+    </view>
+
+    <view style="height: 160rpx;"></view>
+  </scroll-view>
+
+  <!-- 轨迹录制浮窗 - 全局组件 -->
+  <track-float></track-float>
+
   <root-portal>
     <tab-bar current="{{1}}"></tab-bar>
   </root-portal>

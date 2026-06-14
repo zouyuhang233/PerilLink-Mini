@@ -84,3 +84,15 @@
 
 .check-result.normal { color: #34A853; background: #E8F5E9; }
 .check-result.error { color: #E53935; background: #FFF0F0; }
+
+/* ===== Night Mode ===== */
+.page-wrap.night .device-icon-wrap { background: #333355; color: #9898B0; }
+.page-wrap.night .device-icon-wrap.connected { background: #1B3A2A; color: #66BB6A; }
+.page-wrap.night .device-name { color: #E8E8F0; }
+.page-wrap.night .spec-key { color: #9898B0; }
+.page-wrap.night .spec-val { color: #E8E8F0; }
+.page-wrap.night .check-row { border-bottom-color: #3A3A5A; }
+.page-wrap.night .check-close { color: #6868A0; }
+.page-wrap.night .check-name { color: #9898B0; }
+.page-wrap.night .check-result.normal { background: #1B3A2A; color: #66BB6A; }
+.page-wrap.night .check-result.error { background: #3A2030; color: #FF6B6B; }
